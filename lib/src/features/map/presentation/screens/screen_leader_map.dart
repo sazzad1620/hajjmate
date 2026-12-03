@@ -28,8 +28,13 @@ class ScreenLeaderMap extends StatelessWidget {
           return Stack(
             children: [
               BlocBuilder<ZoneListBloc, ZoneListState>(
-                builder: (context, zoneState) =>
-                    GroupMap(members: state.members, zones: zoneState.zones),
+                builder: (context, zoneState) => GroupMap(
+                  members: state.members,
+                  zones: zoneState.zones,
+                  isLoading:
+                      state.status == MapStatus.loading ||
+                      zoneState.status == ZoneListStatus.loading,
+                ),
               ),
               SafeArea(
                 child: Align(

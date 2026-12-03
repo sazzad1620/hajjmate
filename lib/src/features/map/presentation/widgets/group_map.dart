@@ -17,12 +17,14 @@ class GroupMap extends StatefulWidget {
   final List<LocationUpdate> members;
   final List<Zone> zones;
   final Coordinates? ownPosition;
+  final bool isLoading;
 
   const GroupMap({
     super.key,
     this.members = const [],
     this.zones = const [],
     this.ownPosition,
+    this.isLoading = false,
   });
 
   @override
@@ -61,23 +63,27 @@ class _GroupMapState extends State<GroupMap> {
     super.dispose();
   }
 
-  void _fitOnce() {
+  List<LatLng> _points() {
     final own = widget.ownPosition;
-    final points = [
+    return [
       if (own != null) LatLng(own.latitude, own.longitude),
       for (final member in widget.members) _pointOf(member),
       for (final zone in widget.zones)
         LatLng(zone.centre.latitude, zone.centre.longitude),
     ];
+  }
+
+  CameraFit _fitOf(List<LatLng> points) => CameraFit.coordinates(
+    coordinates: points,
+    padding: const EdgeInsets.all(72),
+    maxZoom: 16,
+  );
+
+  void _fitOnce() {
+    final points = _points();
     if (!_mapReady || _fitted || points.isEmpty) return;
     _fitted = true;
-    _controller.fitCamera(
-      CameraFit.coordinates(
-        coordinates: points,
-        padding: const EdgeInsets.all(72),
-        maxZoom: 16,
-      ),
-    );
+    _controller.fitCamera(_fitOf(points));
   }
 
   LatLng _pointOf(LocationUpdate member) =>
@@ -85,13 +91,19 @@ class _GroupMapState extends State<GroupMap> {
 
   @override
   Widget build(BuildContext context) {
+    // Building the map only now makes it open at the right place.
+    if (widget.isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
     final now = DateTime.now();
+    final points = _points();
 
     return FlutterMap(
       mapController: _controller,
       options: MapOptions(
         initialCenter: _fallbackCenter,
         initialZoom: _fallbackZoom,
+        initialCameraFit: points.isEmpty ? null : _fitOf(points),
         onMapReady: () {
           _mapReady = true;
           _fitOnce();

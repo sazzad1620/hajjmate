@@ -40,8 +40,11 @@ class ScreenHajjiMap extends StatelessWidget {
           return Stack(
             children: [
               BlocBuilder<OwnPositionBloc, OwnPositionState>(
-                builder: (context, own) =>
-                    GroupMap(zones: state.zones, ownPosition: own.position),
+                builder: (context, own) => GroupMap(
+                  zones: state.zones,
+                  ownPosition: own.position,
+                  isLoading: state.status == ZoneListStatus.loading,
+                ),
               ),
               SafeArea(
                 child: Align(
