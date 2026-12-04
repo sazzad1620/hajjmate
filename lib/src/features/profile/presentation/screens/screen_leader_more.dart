@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hajjmate/src/features/auth/presentation/widgets/sign_out_button.dart';
+import 'package:hajjmate/src/features/group/presentation/widgets/group_button.dart';
 
 class ScreenLeaderMore extends StatelessWidget {
   const ScreenLeaderMore({super.key});
@@ -20,6 +21,8 @@ class ScreenLeaderMore extends StatelessWidget {
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               const SizedBox(height: 32),
+              const GroupButton(),
+              const SizedBox(height: 12),
               const SignOutButton(),
             ],
           ),

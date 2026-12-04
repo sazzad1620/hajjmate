@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hajjmate/src/features/group/presentation/widgets/no_group_card.dart';
 import 'package:hajjmate/src/features/tracking/presentation/widgets/location_sharing_card.dart';
 import 'package:hajjmate/src/features/zones/presentation/widgets/geofence_permission_banner.dart';
 
@@ -15,6 +16,7 @@ class ScreenHajjiHome extends StatelessWidget {
             const SizedBox(height: 8),
             Text('Home', style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 24),
+            const NoGroupCard(),
             const GeofencePermissionBanner(),
             const LocationSharingCard(),
           ],

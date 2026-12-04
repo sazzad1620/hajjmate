@@ -18,11 +18,7 @@ void main() {
   late MockLocationSharingService sharingService;
   late StartLocationSharingUseCase useCase;
 
-  const params = StartSharingParams(
-    userId: 'u1',
-    name: 'Rahim',
-    groupId: 'default',
-  );
+  const params = StartSharingParams(userId: 'u1', name: 'Rahim', groupId: 'g1');
 
   void stubStart({required bool result}) {
     when(
@@ -41,6 +37,22 @@ void main() {
   });
 
   group('StartLocationSharingUseCase', () {
+    test('asks a user without a group to join one first', () async {
+      final result = await useCase.execute(
+        const StartSharingParams(
+          userId: 'u1',
+          name: 'Rahim',
+          groupId: 'default',
+        ),
+      );
+
+      expect(
+        result.swap().getOrElse(() => const UnknownFailure()),
+        isA<ValidationFailure>(),
+      );
+      verifyNever(() => locationProvider.requestPermissions());
+    });
+
     test('starts the service when location is allowed', () async {
       when(
         () => locationProvider.requestPermissions(),
@@ -51,11 +63,7 @@ void main() {
 
       expect(result, const Right(unit));
       verify(
-        () => sharingService.start(
-          userId: 'u1',
-          name: 'Rahim',
-          groupId: 'default',
-        ),
+        () => sharingService.start(userId: 'u1', name: 'Rahim', groupId: 'g1'),
       ).called(1);
     });
 

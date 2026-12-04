@@ -226,6 +226,7 @@ Two Firebase products on the free Spark plan:
 |---|---|---|
 | `users/{uid}` | `name`, `phone`, `email`, `role` (`leader` or `hajji`), `groupId`, `createdAt` | Created on first sign-in, after the user picks a role |
 | `groups/{groupId}` | `name`, `joinCode`, `leaderId`, `createdAt` | Demo 1 uses a single `default` group; real groups in Demo 2 |
+| `joinCodes/{code}` | `groupId` | The code is the document id, so it is unique |
 | `zones/{zoneId}` | `groupId`, `name`, `latitude`, `longitude`, `radiusM`, `createdBy`, `createdAt` | Max 10 per group; radius at least 100 m (default 150 m) |
 | `tasks/{taskId}` (Demo 2) | `groupId`, `title`, `createdBy`, `createdAt` | |
 | `tasks/{taskId}/status/{uid}` (Demo 2) | `done`, `updatedAt` | One document per Hajji |
@@ -269,6 +270,15 @@ service cloud.firestore {
     match /zones/{zoneId} {
       allow read: if signedIn();
       allow create, update, delete: if isLeader();
+    }
+    match /groups/{groupId} {
+      allow read: if signedIn();
+      allow create: if isLeader() &&
+        request.resource.data.leaderId == request.auth.uid;
+    }
+    match /joinCodes/{code} {
+      allow get: if signedIn();
+      allow create: if isLeader();
     }
   }
 }

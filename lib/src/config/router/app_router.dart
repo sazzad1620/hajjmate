@@ -13,6 +13,10 @@ import 'package:hajjmate/src/features/auth/presentation/bloc/sign_up_bloc.dart';
 import 'package:hajjmate/src/features/auth/presentation/screens/screen_forgot_password.dart';
 import 'package:hajjmate/src/features/auth/presentation/screens/screen_login.dart';
 import 'package:hajjmate/src/features/auth/presentation/screens/screen_sign_up.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/group_bloc.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/group_event.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/group_form_bloc.dart';
+import 'package:hajjmate/src/features/group/presentation/screens/screen_group.dart';
 import 'package:hajjmate/src/features/home/presentation/screens/screen_hajji_home.dart';
 import 'package:hajjmate/src/features/home/presentation/screens/screen_main_shell.dart';
 import 'package:hajjmate/src/features/home/presentation/shell_destination.dart';
@@ -69,6 +73,18 @@ GoRouter createAppRouter() {
         builder: (context, state) => BlocProvider(
           create: (_) => getIt<ForgotPasswordBloc>(),
           child: const ScreenForgotPassword(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.group,
+        builder: (context, state) => MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) => getIt<GroupBloc>()..add(const GroupStarted()),
+            ),
+            BlocProvider(create: (_) => getIt<GroupFormBloc>()),
+          ],
+          child: const ScreenGroup(),
         ),
       ),
       GoRoute(

@@ -34,6 +34,7 @@ class GroupMap extends StatefulWidget {
 class _GroupMapState extends State<GroupMap> {
   static const LatLng _fallbackCenter = LatLng(21.4225, 39.8262);
   static const double _fallbackZoom = 12;
+  static const double _maxFitZoom = 16;
 
   final MapController _controller = MapController();
   Timer? _staleCheck;
@@ -76,7 +77,7 @@ class _GroupMapState extends State<GroupMap> {
   CameraFit _fitOf(List<LatLng> points) => CameraFit.coordinates(
     coordinates: points,
     padding: const EdgeInsets.all(72),
-    maxZoom: 16,
+    maxZoom: _maxFitZoom,
   );
 
   void _fitOnce() {
@@ -101,12 +102,15 @@ class _GroupMapState extends State<GroupMap> {
     return FlutterMap(
       mapController: _controller,
       options: MapOptions(
-        initialCenter: _fallbackCenter,
-        initialZoom: _fallbackZoom,
-        initialCameraFit: points.isEmpty ? null : _fitOf(points),
+        // Not initialCameraFit: with it the tiles stay grey until a drag.
+        initialCenter: points.isEmpty ? _fallbackCenter : points.first,
+        initialZoom: points.isEmpty ? _fallbackZoom : _maxFitZoom,
         onMapReady: () {
           _mapReady = true;
-          _fitOnce();
+          // The map has its real size only after this frame.
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _fitOnce();
+          });
         },
       ),
       children: [

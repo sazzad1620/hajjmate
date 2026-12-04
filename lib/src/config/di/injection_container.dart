@@ -24,6 +24,15 @@ import 'package:hajjmate/src/features/auth/presentation/bloc/forgot_password_blo
 import 'package:hajjmate/src/features/auth/presentation/bloc/login_bloc.dart';
 import 'package:hajjmate/src/features/auth/presentation/bloc/sign_out_bloc.dart';
 import 'package:hajjmate/src/features/auth/presentation/bloc/sign_up_bloc.dart';
+import 'package:hajjmate/src/features/group/data/repositories/firestore_group_repository.dart';
+import 'package:hajjmate/src/features/group/domain/entities/join_code.dart';
+import 'package:hajjmate/src/features/group/domain/repositories/group_repository.dart';
+import 'package:hajjmate/src/features/group/domain/usecases/create_group_use_case.dart';
+import 'package:hajjmate/src/features/group/domain/usecases/get_group_use_case.dart';
+import 'package:hajjmate/src/features/group/domain/usecases/join_group_use_case.dart';
+import 'package:hajjmate/src/features/group/domain/usecases/watch_group_members_use_case.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/group_bloc.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/group_form_bloc.dart';
 import 'package:hajjmate/src/features/map/presentation/bloc/group_map_bloc.dart';
 import 'package:hajjmate/src/features/map/presentation/bloc/own_position_bloc.dart';
 import 'package:hajjmate/src/features/splash/presentation/bloc/splash_bloc.dart';
@@ -65,6 +74,7 @@ void configureDependencies() {
   _registerMap();
   _registerZones();
   _registerAlerts();
+  _registerGroup();
   _registerSplash();
 }
 
@@ -197,6 +207,26 @@ void _registerAlerts() {
     ..registerFactory<AlertListBloc>(() => AlertListBloc(getIt(), getIt()))
     ..registerFactory<AlertMonitorBloc>(
       () => AlertMonitorBloc(getIt(), getIt()),
+    );
+}
+
+void _registerGroup() {
+  getIt
+    ..registerLazySingleton<GroupRepository>(
+      () => FirestoreGroupRepository(getIt(), getIt()),
+    )
+    ..registerLazySingleton<JoinCode>(() => JoinCode())
+    ..registerLazySingleton<CreateGroupUseCase>(
+      () => CreateGroupUseCase(getIt(), getIt()),
+    )
+    ..registerLazySingleton<JoinGroupUseCase>(() => JoinGroupUseCase(getIt()))
+    ..registerLazySingleton<GetGroupUseCase>(() => GetGroupUseCase(getIt()))
+    ..registerLazySingleton<WatchGroupMembersUseCase>(
+      () => WatchGroupMembersUseCase(getIt()),
+    )
+    ..registerFactory<GroupBloc>(() => GroupBloc(getIt(), getIt(), getIt()))
+    ..registerFactory<GroupFormBloc>(
+      () => GroupFormBloc(getIt(), getIt(), getIt(), getIt(), getIt()),
     );
 }
 

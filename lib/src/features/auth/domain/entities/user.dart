@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:hajjmate/src/core/constants/app_constants.dart';
 import 'package:hajjmate/src/features/auth/domain/entities/role.dart';
 
 abstract class User extends Equatable {
@@ -17,6 +18,8 @@ abstract class User extends Equatable {
   });
 
   Role get role;
+
+  bool get hasGroup => groupId != AppConstants.defaultGroupId;
 
   @override
   List<Object?> get props => [id, name, phone, email, groupId, role];

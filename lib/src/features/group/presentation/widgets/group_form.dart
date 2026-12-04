@@ -1,0 +1,88 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hajjmate/src/config/router/app_routes.dart';
+import 'package:hajjmate/src/core/utils/validators.dart';
+import 'package:hajjmate/src/features/auth/domain/entities/role.dart';
+import 'package:hajjmate/src/features/auth/domain/entities/user.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/group_form_bloc.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/group_form_event.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/group_form_state.dart';
+import 'package:hajjmate/src/shared/widgets/buttons/base_button.dart';
+import 'package:hajjmate/src/shared/widgets/inputfields/base_input.dart';
+import 'package:hajjmate/src/shared/widgets/toast/app_toast.dart';
+
+class GroupForm extends StatefulWidget {
+  final User user;
+
+  const GroupForm({super.key, required this.user});
+
+  @override
+  State<GroupForm> createState() => _GroupFormState();
+}
+
+class _GroupFormState extends State<GroupForm> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _input = TextEditingController();
+
+  bool get _isLeader => widget.user.role == Role.leader;
+
+  @override
+  void dispose() {
+    _input.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+    context.read<GroupFormBloc>().add(
+      GroupFormSubmitted(user: widget.user, input: _input.text),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<GroupFormBloc, GroupFormState>(
+      listener: (context, state) {
+        // Going through the splash screen reloads everything for the new group.
+        if (state.status == GroupFormStatus.success) {
+          context.go(AppRoutes.splash);
+        }
+        if (state.status == GroupFormStatus.failure) {
+          showAppToast(context, state.message ?? 'Something went wrong.');
+        }
+      },
+      builder: (context, state) {
+        return Form(
+          key: _formKey,
+          child: ListView(
+            padding: const EdgeInsets.all(24),
+            children: [
+              Text(
+                _isLeader
+                    ? 'Create your group and share its code with your Hajjis.'
+                    : 'Enter the code your group leader gave you.',
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              const SizedBox(height: 24),
+              BaseInput(
+                label: _isLeader ? 'Group name' : 'Join code',
+                controller: _input,
+                validator: _isLeader
+                    ? Validators.groupName
+                    : Validators.joinCode,
+                textInputAction: TextInputAction.done,
+              ),
+              const SizedBox(height: 24),
+              BaseButton(
+                label: _isLeader ? 'Create group' : 'Join group',
+                onPressed: _submit,
+                isLoading: state.status == GroupFormStatus.submitting,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

@@ -4,7 +4,9 @@ class AppConstants {
   static const String appName = 'HajjMate';
   static const String packageName = 'com.sazzad.hajjmate';
 
+  // The group of a user who has not created or joined one yet.
   static const String defaultGroupId = 'default';
+  static const int maxGroupMembers = 50;
 
   static const double minZoneRadiusM = 100;
   static const double defaultZoneRadiusM = 150;

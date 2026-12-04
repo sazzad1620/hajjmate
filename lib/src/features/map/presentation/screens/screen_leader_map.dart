@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hajjmate/src/features/group/presentation/widgets/no_group_card.dart';
 import 'package:hajjmate/src/features/map/presentation/bloc/group_map_bloc.dart';
 import 'package:hajjmate/src/features/map/presentation/bloc/group_map_state.dart';
 import 'package:hajjmate/src/features/map/presentation/widgets/group_map.dart';
@@ -41,17 +42,23 @@ class ScreenLeaderMap extends StatelessWidget {
                   alignment: Alignment.topCenter,
                   child: Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Card(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 10,
+                            ),
+                            child: Text(
+                              _summary(state),
+                              style: Theme.of(context).textTheme.bodyLarge,
+                            ),
+                          ),
                         ),
-                        child: Text(
-                          _summary(state),
-                          style: Theme.of(context).textTheme.bodyLarge,
-                        ),
-                      ),
+                        const NoGroupCard(),
+                      ],
                     ),
                   ),
                 ),

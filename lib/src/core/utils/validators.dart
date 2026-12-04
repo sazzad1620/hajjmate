@@ -16,6 +16,16 @@ class Validators {
     return null;
   }
 
+  static String? groupName(String? value) {
+    if (value == null || value.trim().isEmpty) return 'Enter a group name';
+    return null;
+  }
+
+  static String? joinCode(String? value) {
+    if (value == null || value.trim().isEmpty) return 'Enter the join code';
+    return null;
+  }
+
   static String? phone(String? value) {
     if (value == null || !_phone.hasMatch(value.trim())) {
       return 'Enter a valid phone number';
