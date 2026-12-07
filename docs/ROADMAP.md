@@ -87,7 +87,7 @@
   Create a group, unique join code, join with the code, cap of 50, `groupId` taken from the user.
   *Done when:* story 6 passes.
 
-- [ ] **13. Group-scoped data and security rules** `firebase`
+- [x] **13. Group-scoped data and security rules** `firebase`
   Rules filter by `groupId`, alert rule checks `userId == auth.uid` and membership (TRD §6.3).
   *Done when:* a user from group A cannot read or write group B's data.
 

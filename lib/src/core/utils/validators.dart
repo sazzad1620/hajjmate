@@ -16,6 +16,11 @@ class Validators {
     return null;
   }
 
+  static String? taskTitle(String? value) {
+    if (value == null || value.trim().isEmpty) return 'Enter the task';
+    return null;
+  }
+
   static String? groupName(String? value) {
     if (value == null || value.trim().isEmpty) return 'Enter a group name';
     return null;

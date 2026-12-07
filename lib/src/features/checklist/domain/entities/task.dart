@@ -1,0 +1,27 @@
+import 'package:equatable/equatable.dart';
+
+class Task extends Equatable {
+  final String id;
+  final String groupId;
+  final String title;
+  final Set<String> _doneBy;
+
+  // Throws [ArgumentError] when the title is blank.
+  Task({
+    required this.id,
+    required this.groupId,
+    required this.title,
+    Set<String> doneBy = const {},
+  }) : _doneBy = Set.unmodifiable(doneBy) {
+    if (title.trim().isEmpty) {
+      throw ArgumentError('Enter a task title.');
+    }
+  }
+
+  Set<String> get doneBy => _doneBy;
+
+  bool isDoneBy(String userId) => _doneBy.contains(userId);
+
+  @override
+  List<Object?> get props => [id, groupId, title, _doneBy];
+}

@@ -15,6 +15,9 @@ class AppRoutes {
   static const String zoneEdit = '/leader/zones/edit';
   static const String leaderAlerts = '/leader/alerts';
   static const String leaderMore = '/leader/more';
+  static const String checklist = '/leader/checklist';
+  static const String taskForm = '/leader/checklist/new';
+  static const String taskEdit = '/leader/checklist/edit';
 
   static const String hajjiHome = '/hajji/home';
   static const String hajjiMap = '/hajji/map';

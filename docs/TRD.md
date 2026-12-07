@@ -155,8 +155,11 @@ classDiagram
         +Coordinates position
         +DateTime timestamp
     }
-    class Task
-    class TaskStatus
+    class Task {
+        +String title
+        -Set~String~ doneBy
+        +isDoneBy(userId)
+    }
 
     User <|-- Leader
     User <|-- Hajji
@@ -166,10 +169,9 @@ classDiagram
     Zone --> Coordinates
     LocationUpdate --> Coordinates
     Alert --> Coordinates
-    Task "1" --> "*" TaskStatus : one per Hajji
 ```
 
-`Task` and `TaskStatus` belong to Demo 2. `AlertType` is an enum: `enter`, `exit`, `sos`.
+`Task` belongs to Demo 2. `AlertType` is an enum: `enter`, `exit`, `sos`.
 
 Membership is stored **once**, as the `groupId` on each user. `Group` does not keep a member list; it only knows the cap and answers `isFull(memberCount)`.
 
@@ -181,7 +183,7 @@ Membership is stored **once**, as the `groupId` on each user. `Group` does not k
 | `ZoneRepository` | Create, update, delete, watch zones | `FirestoreZoneRepository` |
 | `LocationRepository` | Publish own location, watch group locations | `RealtimeLocationRepository` |
 | `AlertRepository` | Publish alert, watch alerts | `RealtimeAlertRepository` |
-| `TaskRepository` | Tasks and per-Hajji status (Demo 2) | `FirestoreTaskRepository` |
+| `TaskRepository` | Tasks and who has done them (Demo 2) | `FirestoreTaskRepository` |
 | `DeviceLocationProvider` | Location permission and the phone's own GPS position | `GeolocatorDeviceLocationProvider` (a no-op version for web) |
 | `LocationSharingService` | Start and stop the background service that sends the location | `ForegroundLocationSharingService` |
 | `GeofenceRegistry` | Register zones with the operating system | `NativeGeofenceRegistry` |
@@ -228,8 +230,7 @@ Two Firebase products on the free Spark plan:
 | `groups/{groupId}` | `name`, `joinCode`, `leaderId`, `createdAt` | Demo 1 uses a single `default` group; real groups in Demo 2 |
 | `joinCodes/{code}` | `groupId` | The code is the document id, so it is unique |
 | `zones/{zoneId}` | `groupId`, `name`, `latitude`, `longitude`, `radiusM`, `createdBy`, `createdAt` | Max 10 per group; radius at least 100 m (default 150 m) |
-| `tasks/{taskId}` (Demo 2) | `groupId`, `title`, `createdBy`, `createdAt` | |
-| `tasks/{taskId}/status/{uid}` (Demo 2) | `done`, `updatedAt` | One document per Hajji |
+| `tasks/{taskId}` (Demo 2) | `groupId`, `title`, `doneBy` (list of Hajji ids), `createdAt` | One list, so one listener gives every Hajji's status |
 
 ### 5.2 Realtime Database
 
@@ -313,6 +314,7 @@ The current rules are in [`firestore.rules`](../firestore.rules) and [`database.
 - A Hajji enters a group only with its join code, and `groups.memberCount` rises in the same write, so the cap of 50 is enforced by the rules.
 - The Realtime Database cannot read Firestore, so membership is mirrored in `members/{groupId}/{uid}`, checked against `groupSecrets/{groupId}`, which nobody can read.
 - An alert must carry the writer's own `userId`.
+- Only the leader writes tasks; a Hajji may only add or remove their own id in `doneBy`.
 
 Known weak point: the `role` is still chosen by the user at sign up; preventing that needs a server.
 

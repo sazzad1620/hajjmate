@@ -1,3 +1,12 @@
+import 'package:hajjmate/src/features/checklist/data/repositories/firestore_task_repository.dart';
+import 'package:hajjmate/src/features/checklist/domain/repositories/task_repository.dart';
+import 'package:hajjmate/src/features/checklist/domain/entities/task.dart';
+import 'package:hajjmate/src/features/checklist/domain/usecases/create_task_use_case.dart';
+import 'package:hajjmate/src/features/checklist/domain/usecases/delete_task_use_case.dart';
+import 'package:hajjmate/src/features/checklist/domain/usecases/update_task_use_case.dart';
+import 'package:hajjmate/src/features/checklist/domain/usecases/watch_tasks_use_case.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/task_form_bloc.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/task_list_bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
@@ -78,6 +87,7 @@ void configureDependencies() {
   _registerZones();
   _registerAlerts();
   _registerGroup();
+  _registerChecklist();
   _registerSplash();
 }
 
@@ -241,4 +251,23 @@ void _registerGroup() {
 
 void _registerSplash() {
   getIt.registerFactory<SplashBloc>(() => SplashBloc(getIt(), getIt()));
+}
+
+void _registerChecklist() {
+  getIt
+    ..registerLazySingleton<TaskRepository>(
+      () => FirestoreTaskRepository(getIt(), getIt()),
+    )
+    ..registerLazySingleton<WatchTasksUseCase>(() => WatchTasksUseCase(getIt()))
+    ..registerLazySingleton<CreateTaskUseCase>(() => CreateTaskUseCase(getIt()))
+    ..registerLazySingleton<UpdateTaskUseCase>(() => UpdateTaskUseCase(getIt()))
+    ..registerLazySingleton<DeleteTaskUseCase>(() => DeleteTaskUseCase(getIt()))
+    ..registerFactory<TaskListBloc>(
+      () => TaskListBloc(getIt(), getIt(), getIt()),
+    )
+    // The task being edited is given when the form is opened.
+    ..registerFactoryParam<TaskFormBloc, Task?, void>(
+      (task, _) =>
+          TaskFormBloc(getIt(), getIt(), getIt(), getIt(), editingTask: task),
+    );
 }

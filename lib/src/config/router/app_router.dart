@@ -13,6 +13,12 @@ import 'package:hajjmate/src/features/auth/presentation/bloc/sign_up_bloc.dart';
 import 'package:hajjmate/src/features/auth/presentation/screens/screen_forgot_password.dart';
 import 'package:hajjmate/src/features/auth/presentation/screens/screen_login.dart';
 import 'package:hajjmate/src/features/auth/presentation/screens/screen_sign_up.dart';
+import 'package:hajjmate/src/features/checklist/domain/entities/task.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/task_form_bloc.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/task_list_bloc.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/task_list_event.dart';
+import 'package:hajjmate/src/features/checklist/presentation/screens/screen_checklist.dart';
+import 'package:hajjmate/src/features/checklist/presentation/screens/screen_task_form.dart';
 import 'package:hajjmate/src/features/group/presentation/bloc/group_bloc.dart';
 import 'package:hajjmate/src/features/group/presentation/bloc/group_event.dart';
 import 'package:hajjmate/src/features/group/presentation/bloc/group_form_bloc.dart';
@@ -85,6 +91,27 @@ GoRouter createAppRouter() {
             BlocProvider(create: (_) => getIt<GroupFormBloc>()),
           ],
           child: const ScreenGroup(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.checklist,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<TaskListBloc>()..add(const TaskListStarted()),
+          child: const ScreenChecklist(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.taskForm,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<TaskFormBloc>(),
+          child: const ScreenTaskForm(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.taskEdit,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<TaskFormBloc>(param1: state.extra! as Task),
+          child: const ScreenTaskForm(),
         ),
       ),
       GoRoute(

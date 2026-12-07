@@ -35,6 +35,16 @@ service cloud.firestore {
       );
     }
 
+    // A Hajji may only add or remove their own id in a task's doneBy.
+    function togglesOwnDone() {
+      let before = resource.data.doneBy.toSet();
+      let after = request.resource.data.doneBy.toSet();
+      return request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['doneBy']) &&
+        after.difference(before).hasOnly([request.auth.uid]) &&
+        before.difference(after).hasOnly([request.auth.uid]);
+    }
+
     match /users/{uid} {
       allow read: if signedIn() &&
         (request.auth.uid == uid || inGroup(resource.data.groupId));
@@ -65,6 +75,17 @@ service cloud.firestore {
       allow create: if isLeader() &&
         getAfter(groupPath(request.resource.data.groupId)).data.leaderId ==
           request.auth.uid;
+    }
+
+    match /tasks/{taskId} {
+      allow read: if inGroup(resource.data.groupId);
+      allow create: if isLeader() && inGroup(request.resource.data.groupId);
+      allow update: if inGroup(resource.data.groupId) && (
+        (isLeader() &&
+          request.resource.data.groupId == resource.data.groupId) ||
+        togglesOwnDone()
+      );
+      allow delete: if isLeader() && inGroup(resource.data.groupId);
     }
 
     match /zones/{zoneId} {
