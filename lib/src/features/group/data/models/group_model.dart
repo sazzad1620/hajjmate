@@ -15,6 +15,7 @@ class GroupModel {
         name: map['name'] as String,
         joinCode: map['joinCode'] as String,
         leaderId: map['leaderId'] as String,
+        memberCount: (map['memberCount'] as num?)?.toInt() ?? 0,
       ),
     );
   }
@@ -24,6 +25,7 @@ class GroupModel {
       'name': group.name,
       'joinCode': group.joinCode,
       'leaderId': group.leaderId,
+      'memberCount': group.memberCount,
     };
   }
 }

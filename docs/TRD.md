@@ -307,7 +307,14 @@ service cloud.firestore {
 
 ### 6.3 Demo 2 (multi-tenant)
 
-Rules add a group check: a user reads and writes only data whose `groupId` matches their own, and only a leader writes zones and tasks. For alerts, the rule also requires `userId == auth.uid` and group membership, which closes limitation 2 above. The Realtime Database cannot read Firestore, so group membership is mirrored in the Realtime Database for its rules. Join-code validation happens in the app because there is no server; this is a known weak point and is documented rather than hidden.
+The current rules are in [`firestore.rules`](../firestore.rules) and [`database.rules.json`](../database.rules.json); sections 6.1 and 6.2 describe Demo 1 only.
+
+- A user reads and writes only data of their own group, and only its leader writes zones.
+- A Hajji enters a group only with its join code, and `groups.memberCount` rises in the same write, so the cap of 50 is enforced by the rules.
+- The Realtime Database cannot read Firestore, so membership is mirrored in `members/{groupId}/{uid}`, checked against `groupSecrets/{groupId}`, which nobody can read.
+- An alert must carry the writer's own `userId`.
+
+Known weak point: the `role` is still chosen by the user at sign up; preventing that needs a server.
 
 ## 7. Location, geofencing and background work
 

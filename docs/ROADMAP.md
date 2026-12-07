@@ -83,7 +83,7 @@
 
 ## Demo 2: groups, checklist, SOS, polish (stories 6 to 9)
 
-- [ ] **12. Groups and join code** `group`
+- [x] **12. Groups and join code** `group`
   Create a group, unique join code, join with the code, cap of 50, `groupId` taken from the user.
   *Done when:* story 6 passes.
 

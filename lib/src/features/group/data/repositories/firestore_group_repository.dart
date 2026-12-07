@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
+import 'package:hajjmate/src/core/constants/app_constants.dart';
 import 'package:hajjmate/src/core/errors/error_handler.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
 import 'package:hajjmate/src/features/auth/domain/entities/role.dart';
@@ -45,7 +46,10 @@ class FirestoreGroupRepository implements GroupRepository {
                 ...GroupModel(group).toMap(),
                 'createdAt': FieldValue.serverTimestamp(),
               })
-              ..update(_users.doc(group.leaderId), {'groupId': groupDoc.id});
+              ..update(_users.doc(group.leaderId), {
+                'groupId': groupDoc.id,
+                'joinCode': group.joinCode,
+              });
             return true;
           })
           .timeout(_timeout);
@@ -84,23 +88,30 @@ class FirestoreGroupRepository implements GroupRepository {
   }
 
   @override
-  Future<Either<Failure, int>> countMembers(String groupId) async {
-    try {
-      final snapshot = await _hajjisOf(groupId).count().get().timeout(_timeout);
-      return Right(snapshot.count ?? 0);
-    } catch (e) {
-      return Left(_errorHandler.handle(e));
-    }
-  }
-
-  @override
   Future<Either<Failure, Unit>> addMember({
     required String userId,
-    required String groupId,
+    required Group group,
   }) async {
     try {
-      await _users.doc(userId).update({'groupId': groupId}).timeout(_timeout);
-      return const Right(unit);
+      final groupDoc = _groups.doc(group.id);
+      // The rules accept the join only together with the new count.
+      final joined = await _firestore
+          .runTransaction((transaction) async {
+            final data = (await transaction.get(groupDoc)).data();
+            final count = (data?['memberCount'] as num?)?.toInt() ?? 0;
+            if (count >= AppConstants.maxGroupMembers) return false;
+            transaction
+              ..update(groupDoc, {'memberCount': count + 1})
+              ..update(_users.doc(userId), {
+                'groupId': group.id,
+                'joinCode': group.joinCode,
+              });
+            return true;
+          })
+          .timeout(_timeout);
+      return joined
+          ? const Right(unit)
+          : const Left(ValidationFailure(message: 'This group is full.'));
     } catch (e) {
       return Left(_errorHandler.handle(e));
     }

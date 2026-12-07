@@ -13,11 +13,10 @@ abstract class GroupRepository {
   // Null when no group has this code.
   Future<Either<Failure, Group?>> findByCode(String code);
 
-  Future<Either<Failure, int>> countMembers(String groupId);
-
+  // Puts a Hajji in the group and counts them. Fails when the group is full.
   Future<Either<Failure, Unit>> addMember({
     required String userId,
-    required String groupId,
+    required Group group,
   });
 
   Stream<Either<Failure, List<GroupMember>>> watchMembers(String groupId);

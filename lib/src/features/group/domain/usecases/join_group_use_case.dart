@@ -31,14 +31,10 @@ class JoinGroupUseCase implements UseCase<JoinGroupParams, Unit> {
           ValidationFailure(message: 'No group has this code.'),
         );
       }
-      final count = await _repository.countMembers(group.id);
-      return count.fold((failure) async => Left(failure), (members) async {
-        // Checked in the app only: there is no server to enforce the cap.
-        if (group.isFull(members)) {
-          return const Left(ValidationFailure(message: 'This group is full.'));
-        }
-        return _repository.addMember(userId: params.user.id, groupId: group.id);
-      });
+      if (group.isFull) {
+        return const Left(ValidationFailure(message: 'This group is full.'));
+      }
+      return _repository.addMember(userId: params.user.id, group: group);
     });
   }
 }

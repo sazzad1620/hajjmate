@@ -24,7 +24,7 @@ void main() {
 
   final alert = Alert(
     type: AlertType.exit,
-    groupId: 'default',
+    groupId: 'g1',
     userId: 'u1',
     userName: 'Rahim',
     zoneId: 'z1',
@@ -35,7 +35,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(const NoParams());
-    registerFallbackValue(const WatchAlertsParams(groupId: 'default'));
+    registerFallbackValue(const WatchAlertsParams(groupId: 'g1'));
   });
 
   setUp(() {
@@ -48,7 +48,7 @@ void main() {
           name: 'Karim',
           phone: '01700000001',
           email: 'karim@example.com',
-          groupId: 'default',
+          groupId: 'g1',
         ),
       ),
     );

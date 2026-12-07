@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "groupSecrets": {
+      "$groupId": {
+        ".write": "auth != null && !data.exists() && newData.child('leaderId').val() === auth.uid",
+        ".validate": "newData.hasChildren(['code', 'leaderId'])"
+      }
+    },
+    "members": {
+      "$groupId": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && newData.child('code').isString() && newData.child('code').val() === root.child('groupSecrets/' + $groupId + '/code').val()"
+        }
+      }
+    },
+    "locations": {
+      "$groupId": {
+        ".read": "auth != null && root.child('members/' + $groupId + '/' + auth.uid).exists()",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && root.child('members/' + $groupId + '/' + auth.uid).exists()"
+        }
+      }
+    },
+    "alerts": {
+      "$groupId": {
+        ".read": "auth != null && root.child('members/' + $groupId + '/' + auth.uid).exists()",
+        "$alertId": {
+          ".write": "auth != null && !data.exists() && newData.child('userId').val() === auth.uid && root.child('members/' + $groupId + '/' + auth.uid).exists()"
+        }
+      }
+    }
+  }
+}

@@ -33,6 +33,9 @@ import 'package:hajjmate/src/features/group/domain/usecases/join_group_use_case.
 import 'package:hajjmate/src/features/group/domain/usecases/watch_group_members_use_case.dart';
 import 'package:hajjmate/src/features/group/presentation/bloc/group_bloc.dart';
 import 'package:hajjmate/src/features/group/presentation/bloc/group_form_bloc.dart';
+import 'package:hajjmate/src/features/group/data/repositories/realtime_group_access_repository.dart';
+import 'package:hajjmate/src/features/group/domain/repositories/group_access_repository.dart';
+import 'package:hajjmate/src/features/group/domain/usecases/ensure_group_access_use_case.dart';
 import 'package:hajjmate/src/features/map/presentation/bloc/group_map_bloc.dart';
 import 'package:hajjmate/src/features/map/presentation/bloc/own_position_bloc.dart';
 import 'package:hajjmate/src/features/splash/presentation/bloc/splash_bloc.dart';
@@ -215,6 +218,12 @@ void _registerGroup() {
     ..registerLazySingleton<GroupRepository>(
       () => FirestoreGroupRepository(getIt(), getIt()),
     )
+    ..registerLazySingleton<GroupAccessRepository>(
+      () => RealtimeGroupAccessRepository(getIt(), getIt()),
+    )
+    ..registerLazySingleton<EnsureGroupAccessUseCase>(
+      () => EnsureGroupAccessUseCase(getIt(), getIt()),
+    )
     ..registerLazySingleton<JoinCode>(() => JoinCode())
     ..registerLazySingleton<CreateGroupUseCase>(
       () => CreateGroupUseCase(getIt(), getIt()),
@@ -231,5 +240,5 @@ void _registerGroup() {
 }
 
 void _registerSplash() {
-  getIt.registerFactory<SplashBloc>(() => SplashBloc(getIt()));
+  getIt.registerFactory<SplashBloc>(() => SplashBloc(getIt(), getIt()));
 }

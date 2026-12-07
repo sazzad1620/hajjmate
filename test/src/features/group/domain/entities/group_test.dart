@@ -14,8 +14,16 @@ void main() {
     });
 
     test('is full at 50 members', () {
-      expect(groupNamed('Dhaka').isFull(49), isFalse);
-      expect(groupNamed('Dhaka').isFull(50), isTrue);
+      Group withMembers(int count) => Group(
+        id: 'g1',
+        name: 'Dhaka',
+        joinCode: 'ABC234',
+        leaderId: 'l1',
+        memberCount: count,
+      );
+
+      expect(withMembers(49).isFull, isFalse);
+      expect(withMembers(50).isFull, isTrue);
     });
   });
 

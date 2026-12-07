@@ -13,6 +13,9 @@ class CreateZoneUseCase implements UseCase<CreateZoneParams, Unit> {
 
   @override
   Future<Either<Failure, Unit>> execute(CreateZoneParams params) async {
+    if (params.groupId == AppConstants.defaultGroupId) {
+      return const Left(ValidationFailure(message: 'Create your group first.'));
+    }
     final Zone zone;
     try {
       zone = Zone(

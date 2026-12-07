@@ -50,6 +50,11 @@ class GeofenceSyncBloc extends Bloc<GeofenceSyncEvent, GeofenceSyncState> {
     }
     _user = user;
 
+    if (!user.hasGroup) {
+      await _syncNow(emit);
+      return;
+    }
+
     await for (final result in _watchZones.execute(
       WatchZonesParams(groupId: user.groupId),
     )) {

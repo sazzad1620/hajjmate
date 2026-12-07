@@ -33,12 +33,6 @@ void main() {
     email: 'rahim@example.com',
     groupId: 'default',
   );
-  final dhaka = Group(
-    id: 'g1',
-    name: 'Dhaka',
-    joinCode: 'ABC234',
-    leaderId: 'l1',
-  );
 
   setUpAll(() => registerFallbackValue(FakeGroup()));
 
@@ -74,16 +68,21 @@ void main() {
   group('JoinGroupUseCase', () {
     const params = JoinGroupParams(code: 'abc234', user: hajji);
 
-    void groupHas(int members) {
+    Group groupHas(int members) {
+      final found = Group(
+        id: 'g1',
+        name: 'Dhaka',
+        joinCode: 'ABC234',
+        leaderId: 'l1',
+        memberCount: members,
+      );
       when(
         () => repository.findByCode('ABC234'),
-      ).thenAnswer((_) async => Right(dhaka));
+      ).thenAnswer((_) async => Right(found));
       when(
-        () => repository.countMembers('g1'),
-      ).thenAnswer((_) async => Right(members));
-      when(
-        () => repository.addMember(userId: 'u1', groupId: 'g1'),
+        () => repository.addMember(userId: 'u1', group: found),
       ).thenAnswer((_) async => const Right(unit));
+      return found;
     }
 
     test('adds the Hajji to the group of the code', () async {
@@ -95,12 +94,12 @@ void main() {
     });
 
     test('refuses a full group', () async {
-      groupHas(50);
+      final full = groupHas(50);
 
       final result = await JoinGroupUseCase(repository).execute(params);
 
       expect(result.isLeft(), isTrue);
-      verifyNever(() => repository.addMember(userId: 'u1', groupId: 'g1'));
+      verifyNever(() => repository.addMember(userId: 'u1', group: full));
     });
 
     test('refuses an unknown code', () async {

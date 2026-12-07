@@ -34,6 +34,11 @@ class ZoneListBloc extends Bloc<ZoneListEvent, ZoneListState> {
       return;
     }
 
+    if (!user.hasGroup) {
+      emit(const ZoneListState(status: ZoneListStatus.ready));
+      return;
+    }
+
     await emit.forEach<Either<Failure, List<Zone>>>(
       _watchZones.execute(WatchZonesParams(groupId: user.groupId)),
       onData: (result) => result.fold(

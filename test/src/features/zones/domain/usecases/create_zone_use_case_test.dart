@@ -18,7 +18,7 @@ void main() {
 
   const centre = Coordinates(latitude: 21.4225, longitude: 39.8262);
   const params = CreateZoneParams(
-    groupId: 'default',
+    groupId: 'g1',
     name: ' Hotel ',
     centre: centre,
     radiusM: 150,
@@ -35,7 +35,7 @@ void main() {
   });
 
   void givenCount(int count) => when(
-    () => repository.countZones('default'),
+    () => repository.countZones('g1'),
   ).thenAnswer((_) async => Right(count));
 
   group('CreateZoneUseCase', () {
@@ -70,7 +70,7 @@ void main() {
 
       final result = await useCase.execute(
         const CreateZoneParams(
-          groupId: 'default',
+          groupId: 'g1',
           name: 'Hotel',
           centre: centre,
           radiusM: 50,
@@ -86,7 +86,7 @@ void main() {
 
     test('passes on a failure from counting', () async {
       when(
-        () => repository.countZones('default'),
+        () => repository.countZones('g1'),
       ).thenAnswer((_) async => const Left(NetworkFailure()));
 
       final result = await useCase.execute(params);

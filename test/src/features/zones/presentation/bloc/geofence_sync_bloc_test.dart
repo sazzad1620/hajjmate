@@ -34,7 +34,7 @@ void main() {
 
   final zone = Zone(
     id: 'z1',
-    groupId: 'default',
+    groupId: 'g1',
     name: 'Hotel',
     centre: const Coordinates(latitude: 21.4225, longitude: 39.8262),
     radiusM: 150,
@@ -42,12 +42,12 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(const NoParams());
-    registerFallbackValue(const WatchZonesParams(groupId: 'default'));
+    registerFallbackValue(const WatchZonesParams(groupId: 'g1'));
     registerFallbackValue(
       const SyncGeofencesParams(
         userId: 'u1',
         userName: 'Rahim',
-        groupId: 'default',
+        groupId: 'g1',
         zones: [],
       ),
     );
@@ -65,7 +65,7 @@ void main() {
           name: 'Rahim',
           phone: '01700000000',
           email: 'rahim@example.com',
-          groupId: 'default',
+          groupId: 'g1',
         ),
       ),
     );
@@ -102,7 +102,7 @@ void main() {
           SyncGeofencesParams(
             userId: 'u1',
             userName: 'Rahim',
-            groupId: 'default',
+            groupId: 'g1',
             zones: [zone],
           ),
         ),

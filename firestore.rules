@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function userPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+    function me() {
+      return get(userPath()).data;
+    }
+    function isLeader() {
+      return signedIn() && me().role == 'leader';
+    }
+    function inGroup(groupId) {
+      return signedIn() && groupId != 'default' && me().groupId == groupId;
+    }
+    function groupPath(groupId) {
+      return /databases/$(database)/documents/groups/$(groupId);
+    }
+
+    // A user enters a group once: as its new leader, or as a Hajji who gives
+    // its join code and is counted in the same write.
+    function entersGroup() {
+      let groupId = request.resource.data.groupId;
+      let code = request.resource.data.joinCode;
+      return resource.data.groupId == 'default' && (
+        (resource.data.role == 'leader' &&
+          getAfter(groupPath(groupId)).data.leaderId == request.auth.uid) ||
+        (resource.data.role == 'hajji' &&
+          get(/databases/$(database)/documents/joinCodes/$(code)).data.groupId == groupId &&
+          getAfter(groupPath(groupId)).data.memberCount ==
+            get(groupPath(groupId)).data.memberCount + 1)
+      );
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() &&
+        (request.auth.uid == uid || inGroup(resource.data.groupId));
+      allow create: if signedIn() && request.auth.uid == uid &&
+        request.resource.data.groupId == 'default' &&
+        request.resource.data.role in ['leader', 'hajji'];
+      allow update: if signedIn() && request.auth.uid == uid &&
+        request.resource.data.role == resource.data.role &&
+        (!request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(['groupId', 'joinCode']) || entersGroup());
+    }
+
+    match /groups/{groupId} {
+      allow get: if signedIn();
+      allow create: if isLeader() && me().groupId == 'default' &&
+        request.resource.data.leaderId == request.auth.uid &&
+        request.resource.data.memberCount == 0;
+      allow update: if signedIn() && me().groupId == 'default' &&
+        getAfter(userPath()).data.groupId == groupId &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['memberCount']) &&
+        request.resource.data.memberCount == resource.data.memberCount + 1 &&
+        request.resource.data.memberCount <= 50;
+    }
+
+    match /joinCodes/{code} {
+      allow get: if signedIn();
+      allow create: if isLeader() &&
+        getAfter(groupPath(request.resource.data.groupId)).data.leaderId ==
+          request.auth.uid;
+    }
+
+    match /zones/{zoneId} {
+      allow read: if inGroup(resource.data.groupId);
+      allow create: if isLeader() && inGroup(request.resource.data.groupId);
+      allow update: if isLeader() && inGroup(resource.data.groupId) &&
+        request.resource.data.groupId == resource.data.groupId;
+      allow delete: if isLeader() && inGroup(resource.data.groupId);
+    }
+  }
+}

@@ -34,6 +34,11 @@ class AlertListBloc extends Bloc<AlertListEvent, AlertListState> {
       return;
     }
 
+    if (!user.hasGroup) {
+      emit(const AlertListState(status: AlertListStatus.ready));
+      return;
+    }
+
     await emit.forEach<Either<Failure, List<Alert>>>(
       _watchAlerts.execute(WatchAlertsParams(groupId: user.groupId)),
       onData: (result) => result.fold(

@@ -34,6 +34,11 @@ class GroupMapBloc extends Bloc<GroupMapEvent, GroupMapState> {
       return;
     }
 
+    if (!user.hasGroup) {
+      emit(const GroupMapState(status: MapStatus.ready));
+      return;
+    }
+
     await emit.forEach<Either<Failure, List<LocationUpdate>>>(
       _watchGroupLocations.execute(WatchGroupParams(groupId: user.groupId)),
       onData: (result) => result.fold(

@@ -26,6 +26,8 @@ class AlertMonitorBloc extends Bloc<AlertMonitorEvent, AlertMonitorState> {
       return;
     }
 
+    if (!user.hasGroup) return;
+
     final result = await _start.execute(
       WatchAlertsParams(groupId: user.groupId),
     );

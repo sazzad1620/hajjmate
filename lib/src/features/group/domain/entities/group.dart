@@ -6,6 +6,8 @@ class Group extends Equatable {
   final String name;
   final String joinCode;
   final String leaderId;
+  // Hajjis only; the leader is not counted.
+  final int memberCount;
 
   // Throws [ArgumentError] when the name is blank.
   Group({
@@ -13,12 +15,13 @@ class Group extends Equatable {
     required this.name,
     required this.joinCode,
     required this.leaderId,
+    this.memberCount = 0,
   }) {
     if (name.trim().isEmpty) throw ArgumentError('Enter a group name.');
   }
 
-  bool isFull(int memberCount) => memberCount >= AppConstants.maxGroupMembers;
+  bool get isFull => memberCount >= AppConstants.maxGroupMembers;
 
   @override
-  List<Object?> get props => [id, name, joinCode, leaderId];
+  List<Object?> get props => [id, name, joinCode, leaderId, memberCount];
 }
