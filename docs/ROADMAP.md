@@ -99,7 +99,7 @@
   Hajji sees and ticks tasks, leader's status updates within seconds.
   *Done when:* story 8 passes.
 
-- [ ] **16. SOS** `sos`
+- [x] **16. SOS** `sos`
   SOS button with confirmation, alert with the Hajji's location to the leader.
   *Done when:* story 9 passes.
 

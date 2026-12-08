@@ -5,8 +5,11 @@ import 'package:hajjmate/src/features/sos/presentation/bloc/sos_bloc.dart';
 import 'package:hajjmate/src/features/sos/presentation/bloc/sos_event.dart';
 import 'package:hajjmate/src/features/sos/presentation/bloc/sos_state.dart';
 import 'package:hajjmate/src/shared/theme/app_colors.dart';
+import 'package:hajjmate/src/shared/theme/app_typography.dart';
 
 class SosButton extends StatelessWidget {
+  static const Size _dialogButtonSize = Size.fromHeight(56);
+
   const SosButton({super.key});
 
   @override
@@ -53,14 +56,33 @@ class SosButton extends StatelessWidget {
         title: const Text('Send SOS?'),
         content: const Text('Your leader will get your location.'),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
-            child: const Text('Send SOS'),
+          // One column, so both buttons get the same full width.
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.danger,
+                  minimumSize: _dialogButtonSize,
+                  textStyle: AppTypography.button,
+                ),
+                child: const Text('Send SOS'),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  minimumSize: _dialogButtonSize,
+                  textStyle: AppTypography.button,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text('Cancel'),
+              ),
+            ],
           ),
         ],
       ),

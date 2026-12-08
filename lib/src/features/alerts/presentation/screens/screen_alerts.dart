@@ -79,7 +79,16 @@ class _AlertTile extends StatelessWidget {
 
     return Card(
       margin: EdgeInsets.zero,
-      color: isSos ? colors.errorContainer : null,
+      // A light tint keeps the text readable; the border still stands out.
+      color: isSos
+          ? Color.alphaBlend(colors.error.withValues(alpha: 0.08), Colors.white)
+          : null,
+      shape: isSos
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(color: colors.error, width: 1.5),
+            )
+          : null,
       child: ListTile(
         leading: Icon(icon, color: color),
         title: Text(alert.summary),
