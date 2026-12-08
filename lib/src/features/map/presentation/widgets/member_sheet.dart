@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:hajjmate/src/core/utils/time_formatter.dart';
 import 'package:hajjmate/src/features/tracking/domain/entities/location_update.dart';
@@ -28,8 +29,10 @@ class MemberSheet extends StatelessWidget {
             Text(member.name, style: textTheme.headlineSmall),
             const SizedBox(height: 8),
             Text(
-              'Last update ${TimeFormatter.clock(member.timestamp)} '
-              '(${TimeFormatter.ago(member.timestamp)})',
+              context.l10n.lastUpdate(
+                TimeFormatter.clock(member.timestamp),
+                TimeFormatter.ago(member.timestamp, context.l10n),
+              ),
               style: textTheme.bodyLarge,
             ),
           ],

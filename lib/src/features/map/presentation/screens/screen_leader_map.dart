@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/features/group/presentation/widgets/no_group_card.dart';
@@ -10,14 +11,14 @@ import 'package:hajjmate/src/features/zones/presentation/bloc/zone_list_state.da
 class ScreenLeaderMap extends StatelessWidget {
   const ScreenLeaderMap({super.key});
 
-  String _summary(GroupMapState state) {
+  String _summary(BuildContext context, GroupMapState state) {
     return switch (state.status) {
-      MapStatus.loading => 'Loading...',
-      MapStatus.failure => state.message ?? 'Could not load the map.',
+      MapStatus.loading => context.l10n.loading,
+      MapStatus.failure => state.message ?? context.l10n.mapLoadFailed,
       MapStatus.ready =>
         state.members.isEmpty
-            ? 'No Hajji is sharing yet'
-            : '${state.members.length} sharing',
+            ? context.l10n.noOneSharing
+            : context.l10n.sharingCount(state.members.length),
     };
   }
 
@@ -52,7 +53,7 @@ class ScreenLeaderMap extends StatelessWidget {
                               vertical: 10,
                             ),
                             child: Text(
-                              _summary(state),
+                              _summary(context, state),
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                           ),

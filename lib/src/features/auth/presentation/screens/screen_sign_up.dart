@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/features/language/presentation/widgets/language_switch.dart';
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -78,33 +80,40 @@ class _ScreenSignUpState extends State<ScreenSignUp> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 32),
+                    const Align(
+                      alignment: Alignment.centerRight,
+                      child: LanguageSwitch(),
+                    ),
+                    const SizedBox(height: 16),
                     Text(AppConstants.appName, style: textTheme.headlineMedium),
                     const SizedBox(height: 8),
-                    Text('Create your account', style: textTheme.bodyLarge),
+                    Text(
+                      context.l10n.createAccount,
+                      style: textTheme.bodyLarge,
+                    ),
                     const SizedBox(height: 32),
                     BaseInput(
-                      label: 'Full name',
+                      label: context.l10n.fullName,
                       controller: _nameController,
                       validator: Validators.name,
                     ),
                     const SizedBox(height: 16),
                     BaseInput(
-                      label: 'Phone number',
+                      label: context.l10n.phoneNumber,
                       controller: _phoneController,
                       validator: Validators.phone,
                       keyboardType: TextInputType.phone,
                     ),
                     const SizedBox(height: 16),
                     BaseInput(
-                      label: 'Email',
+                      label: context.l10n.email,
                       controller: _emailController,
                       validator: Validators.email,
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 16),
                     BaseInput(
-                      label: 'Password',
+                      label: context.l10n.password,
                       controller: _passwordController,
                       validator: Validators.password,
                       textInputAction: TextInputAction.done,
@@ -112,7 +121,7 @@ class _ScreenSignUpState extends State<ScreenSignUp> {
                     ),
                     const SizedBox(height: 32),
                     BaseButton(
-                      label: 'Sign up as Hajji',
+                      label: context.l10n.signUpAsHajji,
                       onPressed: isSubmitting
                           ? null
                           : () => _submit(Role.hajji),
@@ -120,7 +129,7 @@ class _ScreenSignUpState extends State<ScreenSignUp> {
                     ),
                     const SizedBox(height: 16),
                     BaseButton(
-                      label: 'Sign up as Leader',
+                      label: context.l10n.signUpAsLeader,
                       isPrimary: false,
                       onPressed: isSubmitting
                           ? null
@@ -129,8 +138,8 @@ class _ScreenSignUpState extends State<ScreenSignUp> {
                     ),
                     const SizedBox(height: 16),
                     AuthSwitchLink(
-                      message: 'Already have an account?',
-                      actionLabel: 'Sign in',
+                      message: context.l10n.haveAccount,
+                      actionLabel: context.l10n.signIn,
                       onTap: () => context.go(AppRoutes.login),
                     ),
                   ],

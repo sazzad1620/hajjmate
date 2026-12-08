@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:hajjmate/src/features/sos/presentation/widgets/sos_button.dart';
 import 'package:hajjmate/src/features/group/presentation/widgets/no_group_card.dart';
@@ -15,7 +16,10 @@ class ScreenHajjiHome extends StatelessWidget {
           padding: const EdgeInsets.all(24),
           children: [
             const SizedBox(height: 8),
-            Text('Home', style: Theme.of(context).textTheme.headlineMedium),
+            Text(
+              context.l10n.home,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
             const SizedBox(height: 24),
             const NoGroupCard(),
             const GeofencePermissionBanner(),

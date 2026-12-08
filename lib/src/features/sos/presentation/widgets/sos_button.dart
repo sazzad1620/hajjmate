@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/config/di/injection_container.dart';
@@ -20,13 +21,17 @@ class SosButton extends StatelessWidget {
         listener: (context, state) {
           // A dialog stays on screen, so the result cannot be missed.
           if (state.status == SosStatus.sent) {
-            _showResult(context, 'SOS sent', 'Your leader has your location.');
+            _showResult(
+              context,
+              context.l10n.sosSent,
+              context.l10n.leaderHasLocation,
+            );
           }
           if (state.status == SosStatus.failure) {
             _showResult(
               context,
-              'SOS not sent',
-              '${state.message} If it is urgent, call your leader.',
+              context.l10n.sosNotSent,
+              '${state.message} ${context.l10n.callLeader}',
             );
           }
         },
@@ -41,7 +46,9 @@ class SosButton extends StatelessWidget {
             ),
             onPressed: isSending ? null : () => _confirm(context),
             icon: const Icon(Icons.sos_rounded, size: 40),
-            label: Text(isSending ? 'Sending...' : 'Ask for help'),
+            label: Text(
+              isSending ? context.l10n.sending : context.l10n.askForHelp,
+            ),
           );
         },
       ),
@@ -53,8 +60,8 @@ class SosButton extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Send SOS?'),
-        content: const Text('Your leader will get your location.'),
+        title: Text(context.l10n.sendSosTitle),
+        content: Text(context.l10n.leaderWillGetLocation),
         actions: [
           // One column, so both buttons get the same full width.
           Column(
@@ -67,7 +74,7 @@ class SosButton extends StatelessWidget {
                   minimumSize: _dialogButtonSize,
                   textStyle: AppTypography.button,
                 ),
-                child: const Text('Send SOS'),
+                child: Text(context.l10n.sendSos),
               ),
               const SizedBox(height: 12),
               OutlinedButton(
@@ -80,7 +87,7 @@ class SosButton extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                child: const Text('Cancel'),
+                child: Text(context.l10n.cancel),
               ),
             ],
           ),
@@ -99,7 +106,7 @@ class SosButton extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('OK'),
+            child: Text(context.l10n.ok),
           ),
         ],
       ),

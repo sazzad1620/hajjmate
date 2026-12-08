@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
@@ -16,19 +17,16 @@ class LocationSharingCard extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Share your location?'),
-        content: const Text(
-          'Your group leader will see where you are. Allow location access '
-          'when asked.',
-        ),
+        title: Text(context.l10n.shareTitle),
+        content: Text(context.l10n.shareBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Not now'),
+            child: Text(context.l10n.notNow),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Continue'),
+            child: Text(context.l10n.continueAction),
           ),
         ],
       ),
@@ -36,16 +34,18 @@ class LocationSharingCard extends StatelessWidget {
     if (confirmed == true) bloc.add(const SharingStartRequested());
   }
 
-  String _subtitle(LocationSharingState state) {
+  String _subtitle(BuildContext context, LocationSharingState state) {
     final seconds = AppConstants.locationUpdateInterval.inSeconds;
     return switch (state.status) {
       SharingStatus.on =>
         state.lastSentAt == null
-            ? 'Waiting for the first update'
-            : 'Last sent ${TimeFormatter.clock(state.lastSentAt!)}. '
-                  'Updates every $seconds seconds.',
-      SharingStatus.starting => 'Starting...',
-      _ => 'Your group leader cannot see where you are.',
+            ? context.l10n.waitingFirstUpdate
+            : context.l10n.lastSent(
+                TimeFormatter.clock(state.lastSentAt!),
+                seconds,
+              ),
+      SharingStatus.starting => context.l10n.starting,
+      _ => context.l10n.leaderCannotSee,
     };
   }
 
@@ -74,12 +74,12 @@ class LocationSharingCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Location sharing',
+                        context.l10n.locationSharing,
                         style: textTheme.headlineSmall,
                       ),
                     ),
                     Text(
-                      isOn ? 'On' : 'Off',
+                      isOn ? context.l10n.on : context.l10n.off,
                       style: textTheme.bodyLarge?.copyWith(
                         color: isOn ? colors.primary : colors.onSurfaceVariant,
                         fontWeight: FontWeight.w600,
@@ -89,7 +89,7 @@ class LocationSharingCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  _subtitle(state),
+                  _subtitle(context, state),
                   style: textTheme.bodyLarge?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
@@ -97,7 +97,7 @@ class LocationSharingCard extends StatelessWidget {
                 const SizedBox(height: 20),
                 if (isOn)
                   BaseButton(
-                    label: 'Stop sharing',
+                    label: context.l10n.stopSharing,
                     isPrimary: false,
                     onPressed: () => context.read<LocationSharingBloc>().add(
                       const SharingStopRequested(),
@@ -105,7 +105,7 @@ class LocationSharingCard extends StatelessWidget {
                   )
                 else
                   BaseButton(
-                    label: 'Start sharing',
+                    label: context.l10n.startSharing,
                     isLoading: state.status == SharingStatus.starting,
                     onPressed: () => _confirmAndStart(context),
                   ),

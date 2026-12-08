@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/features/checklist/presentation/bloc/my_tasks_bloc.dart';
@@ -25,11 +26,11 @@ class ScreenMyTasks extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Tasks', style: textTheme.headlineMedium),
+                  Text(context.l10n.tasks, style: textTheme.headlineMedium),
                   const SizedBox(height: 4),
                   if (state.tasks.isNotEmpty)
                     Text(
-                      '${state.doneCount} of ${state.tasks.length} done',
+                      context.l10n.doneOf(state.doneCount, state.tasks.length),
                       style: textTheme.titleMedium,
                     ),
                   const SizedBox(height: 16),
@@ -55,7 +56,9 @@ class _Body extends StatelessWidget {
       case MyTasksStatus.loading:
         return const Center(child: CircularProgressIndicator());
       case MyTasksStatus.failure:
-        return Center(child: Text(state.message ?? 'Could not load tasks.'));
+        return Center(
+          child: Text(state.message ?? context.l10n.tasksLoadFailed),
+        );
       case MyTasksStatus.noGroup:
         return const Align(
           alignment: Alignment.topCenter,
@@ -63,7 +66,7 @@ class _Body extends StatelessWidget {
         );
       case MyTasksStatus.ready:
         if (state.tasks.isEmpty) {
-          return const Center(child: Text('No tasks yet'));
+          return Center(child: Text(context.l10n.noTasksYet));
         }
         return ListView.separated(
           // Lets the last task scroll above the floating bottom bar.

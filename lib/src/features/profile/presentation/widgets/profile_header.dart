@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/config/di/injection_container.dart';
@@ -32,8 +33,8 @@ class ProfileHeader extends StatelessWidget {
                 style: textTheme.headlineSmall,
               ),
               Text(switch (user.role) {
-                Role.leader => 'Leader',
-                Role.hajji => 'Hajji',
+                Role.leader => context.l10n.leader,
+                Role.hajji => context.l10n.hajji,
               }, style: textTheme.titleMedium),
             ],
           );

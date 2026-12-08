@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:hajjmate/src/features/home/presentation/shell_destination.dart';
 import 'package:hajjmate/src/shared/theme/app_typography.dart';
@@ -97,7 +98,7 @@ class _NavItem extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  destination.label,
+                  destination.label(context.l10n),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.small.copyWith(

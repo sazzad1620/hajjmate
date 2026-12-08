@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -24,16 +25,19 @@ class ScreenZones extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Zones', style: textTheme.headlineMedium),
+                  Text(context.l10n.zones, style: textTheme.headlineMedium),
                   const SizedBox(height: 4),
                   Text(
-                    '${state.zones.length} of ${AppConstants.maxZonesPerGroup}',
+                    context.l10n.zoneCount(
+                      state.zones.length,
+                      AppConstants.maxZonesPerGroup,
+                    ),
                     style: textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 16),
                   Expanded(child: _Body(state: state)),
                   BaseButton(
-                    label: 'Add zone',
+                    label: context.l10n.addZone,
                     onPressed: () => context.push(AppRoutes.zoneForm),
                   ),
                   // Keeps the button above the floating bottom bar.
@@ -59,10 +63,12 @@ class _Body extends StatelessWidget {
       case ZoneListStatus.loading:
         return const Center(child: CircularProgressIndicator());
       case ZoneListStatus.failure:
-        return Center(child: Text(state.message ?? 'Could not load zones.'));
+        return Center(
+          child: Text(state.message ?? context.l10n.zonesLoadFailed),
+        );
       case ZoneListStatus.ready:
         if (state.zones.isEmpty) {
-          return const Center(child: Text('No zones yet'));
+          return Center(child: Text(context.l10n.noZonesYet));
         }
         return ListView.separated(
           itemCount: state.zones.length,

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -23,7 +24,7 @@ class SignOutButton extends StatelessWidget {
         },
         builder: (context, state) {
           return BaseButton(
-            label: 'Sign out',
+            label: context.l10n.signOut,
             isPrimary: false,
             onPressed: () =>
                 context.read<SignOutBloc>().add(const SignOutRequested()),

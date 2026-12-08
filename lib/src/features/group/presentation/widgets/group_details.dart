@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
@@ -12,7 +13,7 @@ class GroupDetails extends StatelessWidget {
 
   Future<void> _copy(BuildContext context, String code) async {
     await Clipboard.setData(ClipboardData(text: code));
-    if (context.mounted) showAppToast(context, 'Code copied.');
+    if (context.mounted) showAppToast(context, context.l10n.codeCopied);
   }
 
   @override
@@ -30,13 +31,13 @@ class GroupDetails extends StatelessWidget {
           Card(
             margin: EdgeInsets.zero,
             child: ListTile(
-              title: const Text('Join code'),
+              title: Text(context.l10n.joinCode),
               subtitle: Text(
                 group.joinCode,
                 style: textTheme.headlineMedium?.copyWith(letterSpacing: 4),
               ),
               trailing: IconButton(
-                tooltip: 'Copy code',
+                tooltip: context.l10n.copyCode,
                 icon: const Icon(Icons.copy_rounded),
                 onPressed: () => _copy(context, group.joinCode),
               ),
@@ -45,7 +46,10 @@ class GroupDetails extends StatelessWidget {
         ],
         const SizedBox(height: 24),
         Text(
-          'Hajjis: ${state.members.length} of ${AppConstants.maxGroupMembers}',
+          context.l10n.hajjiCount(
+            state.members.length,
+            AppConstants.maxGroupMembers,
+          ),
           style: textTheme.bodyLarge,
         ),
         const SizedBox(height: 8),

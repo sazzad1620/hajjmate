@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
+
 class TimeFormatter {
   TimeFormatter._();
 
@@ -8,11 +10,11 @@ class TimeFormatter {
     return '$hour:$minute';
   }
 
-  static String ago(DateTime time, {DateTime? now}) {
+  static String ago(DateTime time, AppLocalizations l10n, {DateTime? now}) {
     final difference = (now ?? DateTime.now()).difference(time);
-    if (difference.inMinutes < 1) return 'just now';
-    if (difference.inMinutes < 60) return '${difference.inMinutes} min ago';
-    if (difference.inHours < 24) return '${difference.inHours} h ago';
-    return '${difference.inDays} d ago';
+    if (difference.inMinutes < 1) return l10n.justNow;
+    if (difference.inMinutes < 60) return l10n.minutesAgo(difference.inMinutes);
+    if (difference.inHours < 24) return l10n.hoursAgo(difference.inHours);
+    return l10n.daysAgo(difference.inDays);
   }
 }

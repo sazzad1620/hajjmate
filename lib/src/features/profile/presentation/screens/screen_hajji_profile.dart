@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/features/language/presentation/widgets/language_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:hajjmate/src/features/profile/presentation/widgets/profile_header.dart';
 import 'package:hajjmate/src/features/auth/presentation/widgets/sign_out_button.dart';
@@ -21,6 +22,8 @@ class ScreenHajjiProfile extends StatelessWidget {
               const GroupButton(),
               const SizedBox(height: 12),
               const SignOutButton(),
+              const SizedBox(height: 24),
+              const LanguageSwitch(),
             ],
           ),
         ),

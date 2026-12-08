@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:hajjmate/src/core/utils/time_formatter.dart';
@@ -18,7 +19,9 @@ class ScreenSosLocation extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('${alert.userName}, ${TimeFormatter.ago(alert.timestamp)}'),
+        title: Text(
+          '${alert.userName}, ${TimeFormatter.ago(alert.timestamp, context.l10n)}',
+        ),
       ),
       body: FlutterMap(
         options: MapOptions(initialCenter: point, initialZoom: 17),

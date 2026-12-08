@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -13,7 +14,7 @@ class ScreenChecklist extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Checklist')),
+      appBar: AppBar(title: Text(context.l10n.checklist)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -27,7 +28,7 @@ class ScreenChecklist extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               BaseButton(
-                label: 'Add task',
+                label: context.l10n.addTask,
                 onPressed: () => context.push(AppRoutes.taskForm),
               ),
             ],
@@ -49,10 +50,12 @@ class _Body extends StatelessWidget {
       case TaskListStatus.loading:
         return const Center(child: CircularProgressIndicator());
       case TaskListStatus.failure:
-        return Center(child: Text(state.message ?? 'Could not load tasks.'));
+        return Center(
+          child: Text(state.message ?? context.l10n.tasksLoadFailed),
+        );
       case TaskListStatus.ready:
         if (state.tasks.isEmpty) {
-          return const Center(child: Text('No tasks yet'));
+          return Center(child: Text(context.l10n.noTasksYet));
         }
         return ListView.separated(
           itemCount: state.tasks.length,

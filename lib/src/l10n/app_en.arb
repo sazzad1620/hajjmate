@@ -1,0 +1,257 @@
+{
+  "@@locale": "en",
+  "email": "Email",
+  "password": "Password",
+  "fullName": "Full name",
+  "phoneNumber": "Phone number",
+  "signIn": "Sign in",
+  "signUp": "Sign up",
+  "signOut": "Sign out",
+  "signInToContinue": "Sign in to continue",
+  "createAccount": "Create your account",
+  "forgotPassword": "Forgot password?",
+  "noAccount": "Don't have an account?",
+  "haveAccount": "Already have an account?",
+  "signUpAsHajji": "Sign up as Hajji",
+  "signUpAsLeader": "Sign up as Leader",
+  "resetPassword": "Reset password",
+  "resetHint": "Enter your email and we will send you a link to reset your password.",
+  "sendResetLink": "Send reset link",
+  "backToSignIn": "Back to sign in",
+  "resetLinkSent": "Reset link sent. Check your email.",
+  "group": "Group",
+  "myGroup": "My group",
+  "groupLoadFailed": "Could not load your group.",
+  "joinCode": "Join code",
+  "copyCode": "Copy code",
+  "codeCopied": "Code copied.",
+  "somethingWrong": "Something went wrong.",
+  "createGroupHint": "Create your group and share its code with your Hajjis.",
+  "joinGroupHint": "Enter the code your group leader gave you.",
+  "groupName": "Group name",
+  "createGroup": "Create group",
+  "joinGroup": "Join group",
+  "createYourGroup": "Create your group",
+  "joinYourGroup": "Join your group",
+  "loading": "Loading...",
+  "mapLoadFailed": "Could not load the map.",
+  "noZonesYet": "No zones yet",
+  "alertsOff": "alerts off",
+  "alertsStarting": "alerts starting",
+  "alertsFailed": "alerts failed",
+  "noOneSharing": "No Hajji is sharing yet",
+  "shareTitle": "Share your location?",
+  "shareBody": "Your group leader will see where you are. Allow location access when asked.",
+  "notNow": "Not now",
+  "continueAction": "Continue",
+  "waitingFirstUpdate": "Waiting for the first update",
+  "starting": "Starting...",
+  "leaderCannotSee": "Your group leader cannot see where you are.",
+  "locationSharing": "Location sharing",
+  "on": "On",
+  "off": "Off",
+  "stopSharing": "Stop sharing",
+  "startSharing": "Start sharing",
+  "allowAllTheTime": "Allow location all the time so zone alerts work.",
+  "allow": "Allow",
+  "home": "Home",
+  "map": "Map",
+  "zones": "Zones",
+  "alerts": "Alerts",
+  "more": "More",
+  "tasks": "Tasks",
+  "profile": "Profile",
+  "leader": "Leader",
+  "hajji": "Hajji",
+  "language": "Language",
+  "zoneName": "Zone name",
+  "addZone": "Add zone",
+  "newZone": "New zone",
+  "editZone": "Edit zone",
+  "saveZone": "Save zone",
+  "deleteZone": "Delete zone",
+  "deleteZoneTitle": "Delete this zone?",
+  "cannotUndo": "This cannot be undone.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "radius": "Radius",
+  "tapMapToPlace": "Tap the map to place the zone",
+  "zoneSaveFailed": "Could not save the zone.",
+  "zonesLoadFailed": "Could not load zones.",
+  "noAlertsYet": "No alerts yet",
+  "alertsLoadFailed": "Could not load alerts.",
+  "tapToSeeLocation": "Tap to see the location",
+  "checklist": "Checklist",
+  "addTask": "Add task",
+  "noTasksYet": "No tasks yet",
+  "tasksLoadFailed": "Could not load tasks.",
+  "noHajjiJoined": "No Hajji has joined yet",
+  "done": "Done",
+  "notDone": "Not done",
+  "editTask": "Edit task",
+  "newTask": "New task",
+  "task": "Task",
+  "saveTask": "Save task",
+  "deleteTask": "Delete task",
+  "deleteTaskTitle": "Delete this task?",
+  "deleteTaskBody": "Who has done it is deleted too.",
+  "taskSaveFailed": "Could not save the task.",
+  "askForHelp": "Ask for help",
+  "sending": "Sending...",
+  "sosSent": "SOS sent",
+  "leaderHasLocation": "Your leader has your location.",
+  "sosNotSent": "SOS not sent",
+  "callLeader": "If it is urgent, call your leader.",
+  "sendSosTitle": "Send SOS?",
+  "leaderWillGetLocation": "Your leader will get your location.",
+  "sendSos": "Send SOS",
+  "ok": "OK",
+  "justNow": "just now",
+  "hajjiCount": "Hajjis: {count} of {max}",
+  "@hajjiCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "zonesSummary": "{count} zones, {status}",
+  "@zonesSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsOnFor": "alerts on for {count}",
+  "@alertsOnFor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharingCount": "{count} sharing",
+  "@sharingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "zoneCount": "{count} of {max}",
+  "@zoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "doneOf": "{done} of {total} done",
+  "@doneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "membersDone": "{done} of {total} done",
+  "@membersDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lastUpdate": "Last update {time} ({ago})",
+  "@lastUpdate": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSent": "Last sent {time}. Updates every {seconds} seconds.",
+  "@lastSent": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesAgo": "{count} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{count} d ago",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "enteredZone": "{name} entered {zone}",
+  "@enteredZone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "leftZone": "{name} left {zone}",
+  "@leftZone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "needsHelp": "{name} needs help",
+  "@needsHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

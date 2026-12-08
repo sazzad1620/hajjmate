@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -39,17 +40,17 @@ class _ScreenTaskFormState extends State<ScreenTaskForm> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete this task?'),
-        content: const Text('Who has done it is deleted too.'),
+        title: Text(context.l10n.deleteTaskTitle),
+        content: Text(context.l10n.deleteTaskBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             style: TextButton.styleFrom(foregroundColor: AppColors.danger),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -65,14 +66,18 @@ class _ScreenTaskFormState extends State<ScreenTaskForm> {
       listener: (context, state) {
         if (state.status == TaskFormStatus.success) context.pop();
         if (state.status == TaskFormStatus.failure) {
-          showAppToast(context, state.message ?? 'Could not save the task.');
+          showAppToast(context, state.message ?? context.l10n.taskSaveFailed);
         }
       },
       builder: (context, state) {
         final isSubmitting = state.status == TaskFormStatus.submitting;
 
         return Scaffold(
-          appBar: AppBar(title: Text(isEditing ? 'Edit task' : 'New task')),
+          appBar: AppBar(
+            title: Text(
+              isEditing ? context.l10n.editTask : context.l10n.newTask,
+            ),
+          ),
           body: SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(24),
@@ -82,14 +87,14 @@ class _ScreenTaskFormState extends State<ScreenTaskForm> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     BaseInput(
-                      label: 'Task',
+                      label: context.l10n.task,
                       controller: _titleController,
                       validator: Validators.taskTitle,
                       textInputAction: TextInputAction.done,
                     ),
                     const SizedBox(height: 16),
                     BaseButton(
-                      label: 'Save task',
+                      label: context.l10n.saveTask,
                       isLoading: isSubmitting,
                       onPressed: _submit,
                     ),
@@ -99,7 +104,7 @@ class _ScreenTaskFormState extends State<ScreenTaskForm> {
                         style: TextButton.styleFrom(
                           foregroundColor: AppColors.danger,
                         ),
-                        child: const Text('Delete task'),
+                        child: Text(context.l10n.deleteTask),
                       ),
                   ],
                 ),

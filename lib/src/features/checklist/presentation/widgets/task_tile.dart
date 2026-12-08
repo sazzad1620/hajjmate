@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hajjmate/src/config/router/app_routes.dart';
@@ -22,10 +23,10 @@ class TaskTile extends StatelessWidget {
       child: ExpansionTile(
         shape: const Border(),
         title: Text(task.title),
-        subtitle: Text('$done of ${members.length} done'),
+        subtitle: Text(context.l10n.membersDone(done, members.length)),
         children: [
           if (members.isEmpty)
-            const ListTile(title: Text('No Hajji has joined yet')),
+            ListTile(title: Text(context.l10n.noHajjiJoined)),
           for (final member in members)
             ListTile(
               dense: true,
@@ -38,12 +39,16 @@ class TaskTile extends StatelessWidget {
                     : colors.outline,
               ),
               title: Text(member.name),
-              trailing: Text(task.isDoneBy(member.id) ? 'Done' : 'Not done'),
+              trailing: Text(
+                task.isDoneBy(member.id)
+                    ? context.l10n.done
+                    : context.l10n.notDone,
+              ),
             ),
           TextButton.icon(
             onPressed: () => context.push(AppRoutes.taskEdit, extra: task),
             icon: const Icon(Icons.edit_rounded),
-            label: const Text('Edit task'),
+            label: Text(context.l10n.editTask),
           ),
         ],
       ),

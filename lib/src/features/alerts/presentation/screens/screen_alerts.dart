@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/features/alerts/presentation/alert_summary.dart';
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -20,7 +22,10 @@ class ScreenAlerts extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Alerts', style: Theme.of(context).textTheme.headlineMedium),
+              Text(
+                context.l10n.alerts,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
               const SizedBox(height: 16),
               const Expanded(child: _Body()),
             ],
@@ -43,11 +48,11 @@ class _Body extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           case AlertListStatus.failure:
             return Center(
-              child: Text(state.message ?? 'Could not load alerts.'),
+              child: Text(state.message ?? context.l10n.alertsLoadFailed),
             );
           case AlertListStatus.ready:
             if (state.alerts.isEmpty) {
-              return const Center(child: Text('No alerts yet'));
+              return Center(child: Text(context.l10n.noAlertsYet));
             }
             return ListView.separated(
               // Keeps the last tile above the floating bottom bar.
@@ -91,9 +96,9 @@ class _AlertTile extends StatelessWidget {
           : null,
       child: ListTile(
         leading: Icon(icon, color: color),
-        title: Text(alert.summary),
-        subtitle: isSos ? const Text('Tap to see the location') : null,
-        trailing: Text(TimeFormatter.ago(alert.timestamp)),
+        title: Text(alert.localizedSummary(context.l10n)),
+        subtitle: isSos ? Text(context.l10n.tapToSeeLocation) : null,
+        trailing: Text(TimeFormatter.ago(alert.timestamp, context.l10n)),
         onTap: isSos
             ? () => context.push(AppRoutes.sosLocation, extra: alert)
             : null,

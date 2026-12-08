@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -56,17 +57,17 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete this zone?'),
-        content: const Text('This cannot be undone.'),
+        title: Text(context.l10n.deleteZoneTitle),
+        content: Text(context.l10n.cannotUndo),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             style: TextButton.styleFrom(foregroundColor: AppColors.danger),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -87,7 +88,7 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
             if (state.status == ZoneFormStatus.failure) {
               showAppToast(
                 context,
-                state.message ?? 'Could not save the zone.',
+                state.message ?? context.l10n.zoneSaveFailed,
               );
             }
           },
@@ -99,7 +100,9 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
         ),
       ],
       child: Scaffold(
-        appBar: AppBar(title: Text(isEditing ? 'Edit zone' : 'New zone')),
+        appBar: AppBar(
+          title: Text(isEditing ? context.l10n.editZone : context.l10n.newZone),
+        ),
         body: BlocBuilder<ZoneFormBloc, ZoneFormState>(
           builder: (context, state) {
             final centre = state.centre;
@@ -169,7 +172,7 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
                         ],
                       ),
                       if (point == null)
-                        const Align(
+                        Align(
                           alignment: Alignment.topCenter,
                           child: Padding(
                             padding: EdgeInsets.all(16),
@@ -179,7 +182,7 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
                                   horizontal: 16,
                                   vertical: 10,
                                 ),
-                                child: Text('Tap the map to place the zone'),
+                                child: Text(context.l10n.tapMapToPlace),
                               ),
                             ),
                           ),
@@ -198,7 +201,7 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           BaseInput(
-                            label: 'Zone name',
+                            label: context.l10n.zoneName,
                             controller: _nameController,
                             validator: Validators.zoneName,
                             textInputAction: TextInputAction.done,
@@ -207,7 +210,7 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text('Radius'),
+                              Text(context.l10n.radius),
                               Text(
                                 '${state.radiusM.round()} m',
                                 style: Theme.of(context).textTheme.titleMedium,
@@ -225,7 +228,7 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
                           ),
                           const SizedBox(height: 8),
                           BaseButton(
-                            label: 'Save zone',
+                            label: context.l10n.saveZone,
                             isLoading:
                                 state.status == ZoneFormStatus.submitting,
                             onPressed: _submit,
@@ -239,7 +242,7 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
                               style: TextButton.styleFrom(
                                 foregroundColor: AppColors.danger,
                               ),
-                              child: const Text('Delete zone'),
+                              child: Text(context.l10n.deleteZone),
                             ),
                         ],
                       ),

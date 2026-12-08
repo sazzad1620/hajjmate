@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/features/zones/presentation/bloc/geofence_sync_bloc.dart';
@@ -56,12 +57,12 @@ class _GeofencePermissionBannerState extends State<GeofencePermissionBanner>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Allow location all the time so zone alerts work.',
+                    context.l10n.allowAllTheTime,
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 12),
                   BaseButton(
-                    label: 'Allow',
+                    label: context.l10n.allow,
                     isPrimary: false,
                     onPressed: () => context.read<GeofenceSyncBloc>().add(
                       const GeofencePermissionRequested(),

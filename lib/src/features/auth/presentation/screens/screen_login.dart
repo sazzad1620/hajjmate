@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/features/language/presentation/widgets/language_switch.dart';
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -65,20 +67,27 @@ class _ScreenLoginState extends State<ScreenLogin> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 32),
+                    const Align(
+                      alignment: Alignment.centerRight,
+                      child: LanguageSwitch(),
+                    ),
+                    const SizedBox(height: 16),
                     Text(AppConstants.appName, style: textTheme.headlineMedium),
                     const SizedBox(height: 8),
-                    Text('Sign in to continue', style: textTheme.bodyLarge),
+                    Text(
+                      context.l10n.signInToContinue,
+                      style: textTheme.bodyLarge,
+                    ),
                     const SizedBox(height: 32),
                     BaseInput(
-                      label: 'Email',
+                      label: context.l10n.email,
                       controller: _emailController,
                       validator: Validators.email,
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 16),
                     BaseInput(
-                      label: 'Password',
+                      label: context.l10n.password,
                       controller: _passwordController,
                       validator: Validators.password,
                       textInputAction: TextInputAction.done,
@@ -88,19 +97,19 @@ class _ScreenLoginState extends State<ScreenLogin> {
                       alignment: Alignment.centerRight,
                       child: TextButton(
                         onPressed: () => context.push(AppRoutes.forgotPassword),
-                        child: const Text('Forgot password?'),
+                        child: Text(context.l10n.forgotPassword),
                       ),
                     ),
                     const SizedBox(height: 8),
                     BaseButton(
-                      label: 'Sign in',
+                      label: context.l10n.signIn,
                       onPressed: _submit,
                       isLoading: state is LoginSubmitting,
                     ),
                     const SizedBox(height: 16),
                     AuthSwitchLink(
-                      message: "Don't have an account?",
-                      actionLabel: 'Sign up',
+                      message: context.l10n.noAccount,
+                      actionLabel: context.l10n.signUp,
                       onTap: () => context.push(AppRoutes.signUp),
                     ),
                   ],

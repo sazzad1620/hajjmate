@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -45,7 +46,7 @@ class _ScreenForgotPasswordState extends State<ScreenForgotPassword> {
         child: BlocConsumer<ForgotPasswordBloc, ForgotPasswordState>(
           listener: (context, state) {
             if (state is ForgotPasswordSuccess) {
-              showAppToast(context, 'Reset link sent. Check your email.');
+              showAppToast(context, context.l10n.resetLinkSent);
               context.pop();
             }
             if (state is ForgotPasswordFailure) {
@@ -61,15 +62,15 @@ class _ScreenForgotPasswordState extends State<ScreenForgotPassword> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 32),
-                    Text('Reset password', style: textTheme.headlineMedium),
-                    const SizedBox(height: 8),
                     Text(
-                      'Enter your email and we will send you a link to reset your password.',
-                      style: textTheme.bodyLarge,
+                      context.l10n.resetPassword,
+                      style: textTheme.headlineMedium,
                     ),
+                    const SizedBox(height: 8),
+                    Text(context.l10n.resetHint, style: textTheme.bodyLarge),
                     const SizedBox(height: 32),
                     BaseInput(
-                      label: 'Email',
+                      label: context.l10n.email,
                       controller: _emailController,
                       validator: Validators.email,
                       keyboardType: TextInputType.emailAddress,
@@ -77,14 +78,14 @@ class _ScreenForgotPasswordState extends State<ScreenForgotPassword> {
                     ),
                     const SizedBox(height: 24),
                     BaseButton(
-                      label: 'Send reset link',
+                      label: context.l10n.sendResetLink,
                       onPressed: _submit,
                       isLoading: state is ForgotPasswordSubmitting,
                     ),
                     const SizedBox(height: 16),
                     TextButton(
                       onPressed: () => context.pop(),
-                      child: const Text('Back to sign in'),
+                      child: Text(context.l10n.backToSignIn),
                     ),
                   ],
                 ),

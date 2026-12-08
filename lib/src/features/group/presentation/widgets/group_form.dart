@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -49,7 +50,7 @@ class _GroupFormState extends State<GroupForm> {
           context.go(AppRoutes.splash);
         }
         if (state.status == GroupFormStatus.failure) {
-          showAppToast(context, state.message ?? 'Something went wrong.');
+          showAppToast(context, state.message ?? context.l10n.somethingWrong);
         }
       },
       builder: (context, state) {
@@ -60,13 +61,15 @@ class _GroupFormState extends State<GroupForm> {
             children: [
               Text(
                 _isLeader
-                    ? 'Create your group and share its code with your Hajjis.'
-                    : 'Enter the code your group leader gave you.',
+                    ? context.l10n.createGroupHint
+                    : context.l10n.joinGroupHint,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               const SizedBox(height: 24),
               BaseInput(
-                label: _isLeader ? 'Group name' : 'Join code',
+                label: _isLeader
+                    ? context.l10n.groupName
+                    : context.l10n.joinCode,
                 controller: _input,
                 validator: _isLeader
                     ? Validators.groupName
@@ -75,7 +78,9 @@ class _GroupFormState extends State<GroupForm> {
               ),
               const SizedBox(height: 24),
               BaseButton(
-                label: _isLeader ? 'Create group' : 'Join group',
+                label: _isLeader
+                    ? context.l10n.createGroup
+                    : context.l10n.joinGroup,
                 onPressed: _submit,
                 isLoading: state.status == GroupFormStatus.submitting,
               ),

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -26,7 +27,11 @@ class NoGroupCard extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 16),
             child: ListTile(
               leading: const Icon(Icons.group_add_rounded),
-              title: Text(isLeader ? 'Create your group' : 'Join your group'),
+              title: Text(
+                isLeader
+                    ? context.l10n.createYourGroup
+                    : context.l10n.joinYourGroup,
+              ),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => context.push(AppRoutes.group),
             ),

@@ -1,3 +1,6 @@
+import 'package:hajjmate/src/features/language/data/repositories/shared_preferences_language_repository.dart';
+import 'package:hajjmate/src/features/language/domain/repositories/language_repository.dart';
+import 'package:hajjmate/src/features/language/presentation/bloc/language_bloc.dart';
 import 'package:hajjmate/src/features/sos/domain/usecases/send_sos_use_case.dart';
 import 'package:hajjmate/src/features/sos/presentation/bloc/sos_bloc.dart';
 import 'package:hajjmate/src/features/profile/presentation/bloc/profile_bloc.dart';
@@ -93,6 +96,7 @@ void configureDependencies() {
   _registerAlerts();
   _registerGroup();
   _registerChecklist();
+  _registerLanguage();
   _registerSplash();
 }
 
@@ -284,4 +288,12 @@ void _registerChecklist() {
       (task, _) =>
           TaskFormBloc(getIt(), getIt(), getIt(), getIt(), editingTask: task),
     );
+}
+
+void _registerLanguage() {
+  getIt
+    ..registerLazySingleton<LanguageRepository>(
+      SharedPreferencesLanguageRepository.new,
+    )
+    ..registerFactory<LanguageBloc>(() => LanguageBloc(getIt()));
 }
