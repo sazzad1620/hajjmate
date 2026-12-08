@@ -13,9 +13,7 @@ class AlertModel {
   }) {
     return AlertModel(
       Alert(
-        type: map['type'] == AlertType.enter.name
-            ? AlertType.enter
-            : AlertType.exit,
+        type: AlertType.values.byName(map['type'] as String),
         groupId: groupId,
         userId: map['userId'] as String,
         userName: map['userName'] as String,

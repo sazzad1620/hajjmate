@@ -10,6 +10,7 @@ import 'package:hajjmate/src/core/errors/failures.dart';
 import 'package:hajjmate/src/features/alerts/data/repositories/realtime_alert_repository.dart';
 import 'package:hajjmate/src/features/alerts/data/services/local_notifier.dart';
 import 'package:hajjmate/src/features/alerts/domain/entities/alert.dart';
+import 'package:hajjmate/src/features/alerts/domain/entities/alert_type.dart';
 import 'package:hajjmate/src/features/alerts/domain/entities/watch_alerts_params.dart';
 import 'package:hajjmate/src/features/alerts/domain/usecases/watch_new_alerts_use_case.dart';
 
@@ -48,7 +49,10 @@ class AlertTaskHandler extends TaskHandler {
     final alert = result.fold((_) => null, (alert) => alert);
     if (alert == null) return;
     try {
-      await _notifier.show(title: 'Zone alert', body: alert.summary);
+      await _notifier.show(
+        title: alert.type == AlertType.sos ? 'SOS' : 'Zone alert',
+        body: alert.summary,
+      );
     } catch (_) {}
   }
 

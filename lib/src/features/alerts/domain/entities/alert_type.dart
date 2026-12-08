@@ -1,1 +1,1 @@
-enum AlertType { enter, exit }
+enum AlertType { enter, exit, sos }

@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/features/alerts/domain/entities/alert.dart';
+import 'package:hajjmate/src/features/sos/presentation/screens/screen_sos_location.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hajjmate/src/config/di/injection_container.dart';
@@ -116,6 +118,11 @@ GoRouter createAppRouter() {
           create: (_) => getIt<TaskFormBloc>(param1: state.extra! as Task),
           child: const ScreenTaskForm(),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.sosLocation,
+        builder: (context, state) =>
+            ScreenSosLocation(alert: state.extra! as Alert),
       ),
       GoRoute(
         path: AppRoutes.zoneForm,

@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/features/sos/domain/usecases/send_sos_use_case.dart';
+import 'package:hajjmate/src/features/sos/presentation/bloc/sos_bloc.dart';
 import 'package:hajjmate/src/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:hajjmate/src/features/checklist/domain/usecases/set_task_done_use_case.dart';
 import 'package:hajjmate/src/features/checklist/presentation/bloc/my_tasks_bloc.dart';
@@ -220,6 +222,10 @@ void _registerAlerts() {
     ..registerLazySingleton<StopAlertMonitoringUseCase>(
       () => StopAlertMonitoringUseCase(getIt()),
     )
+    ..registerLazySingleton<SendSosUseCase>(
+      () => SendSosUseCase(getIt(), getIt()),
+    )
+    ..registerFactory<SosBloc>(() => SosBloc(getIt(), getIt()))
     ..registerFactory<AlertListBloc>(() => AlertListBloc(getIt(), getIt()))
     ..registerFactory<AlertMonitorBloc>(
       () => AlertMonitorBloc(getIt(), getIt()),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hajjmate/src/features/sos/presentation/widgets/sos_button.dart';
 import 'package:hajjmate/src/features/group/presentation/widgets/no_group_card.dart';
 import 'package:hajjmate/src/features/tracking/presentation/widgets/location_sharing_card.dart';
 import 'package:hajjmate/src/features/zones/presentation/widgets/geofence_permission_banner.dart';
@@ -19,6 +20,10 @@ class ScreenHajjiHome extends StatelessWidget {
             const NoGroupCard(),
             const GeofencePermissionBanner(),
             const LocationSharingCard(),
+            const SizedBox(height: 24),
+            const SosButton(),
+            // Keeps the button above the floating bottom bar.
+            const SizedBox(height: 96),
           ],
         ),
       ),

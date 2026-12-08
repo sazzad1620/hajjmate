@@ -14,6 +14,7 @@ class AppRoutes {
   static const String zoneForm = '/leader/zones/new';
   static const String zoneEdit = '/leader/zones/edit';
   static const String leaderAlerts = '/leader/alerts';
+  static const String sosLocation = '/leader/alerts/sos';
   static const String leaderMore = '/leader/more';
   static const String checklist = '/leader/checklist';
   static const String taskForm = '/leader/checklist/new';

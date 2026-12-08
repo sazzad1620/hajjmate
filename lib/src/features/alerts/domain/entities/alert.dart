@@ -17,16 +17,18 @@ class Alert extends Equatable {
     required this.groupId,
     required this.userId,
     required this.userName,
-    required this.zoneId,
-    required this.zoneName,
+    // An SOS is not about a zone.
+    this.zoneId = '',
+    this.zoneName = '',
     required this.position,
     required this.timestamp,
   });
 
-  String get summary {
-    final action = type == AlertType.enter ? 'entered' : 'left';
-    return '$userName $action $zoneName';
-  }
+  String get summary => switch (type) {
+    AlertType.enter => '$userName entered $zoneName',
+    AlertType.exit => '$userName left $zoneName',
+    AlertType.sos => '$userName needs help',
+  };
 
   @override
   List<Object?> get props => [

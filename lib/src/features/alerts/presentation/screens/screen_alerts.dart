@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hajjmate/src/config/router/app_routes.dart';
 import 'package:hajjmate/src/core/utils/time_formatter.dart';
 import 'package:hajjmate/src/features/alerts/domain/entities/alert.dart';
 import 'package:hajjmate/src/features/alerts/domain/entities/alert_type.dart';
@@ -67,16 +69,25 @@ class _AlertTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final entered = alert.type == AlertType.enter;
+    final colors = Theme.of(context).colorScheme;
+    final isSos = alert.type == AlertType.sos;
+    final (icon, color) = switch (alert.type) {
+      AlertType.enter => (Icons.login_rounded, null),
+      AlertType.exit => (Icons.logout_rounded, colors.error),
+      AlertType.sos => (Icons.sos_rounded, colors.error),
+    };
+
     return Card(
       margin: EdgeInsets.zero,
+      color: isSos ? colors.errorContainer : null,
       child: ListTile(
-        leading: Icon(
-          entered ? Icons.login_rounded : Icons.logout_rounded,
-          color: entered ? null : Theme.of(context).colorScheme.error,
-        ),
+        leading: Icon(icon, color: color),
         title: Text(alert.summary),
+        subtitle: isSos ? const Text('Tap to see the location') : null,
         trailing: Text(TimeFormatter.ago(alert.timestamp)),
+        onTap: isSos
+            ? () => context.push(AppRoutes.sosLocation, extra: alert)
+            : null,
       ),
     );
   }

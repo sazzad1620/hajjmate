@@ -95,7 +95,7 @@
   Create tasks, see done / not done per Hajji.
   *Done when:* story 7 passes.
 
-- [ ] **15. Checklist: Hajji** `checklist`
+- [x] **15. Checklist: Hajji** `checklist`
   Hajji sees and ticks tasks, leader's status updates within seconds.
   *Done when:* story 8 passes.
 
@@ -128,7 +128,7 @@ Tasks that appear while building are added here (with the reason), instead of be
   *Why added:* the first plan had no task for the app's navigation structure, so the first real screens would have been bolted onto temporary pages. Doing it once, now, gives every later task its place.
   *Done when:* both roles open to their bottom bar, every tab opens, and Sign out works from More or Profile.
 
-- [ ] **Name and role on the last tab** `profile` (done together with task 15)
+- [x] **Name and role on the last tab** `profile` (done together with task 15)
   The Leader's More tab and the Hajji's Profile tab show the signed in user's name and role.
   *Why added:* while testing with two phones it was not clear which account each one was using.
   *Done when:* both tabs show the correct name and role.
