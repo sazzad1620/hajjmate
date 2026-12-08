@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
 import 'package:hajjmate/src/core/interfaces/stream_use_case.dart';
@@ -19,7 +20,7 @@ class WatchOwnPositionUseCase implements StreamUseCase<NoParams, Coordinates> {
       }
     } catch (_) {
       yield const Left(
-        PermissionFailure(message: 'Allow location to see yourself.'),
+        PermissionFailure(message: AppMessage.locationToSeeSelf),
       );
     }
   }

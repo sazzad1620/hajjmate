@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -14,7 +15,9 @@ class CreateZoneUseCase implements UseCase<CreateZoneParams, Unit> {
   @override
   Future<Either<Failure, Unit>> execute(CreateZoneParams params) async {
     if (params.groupId == AppConstants.defaultGroupId) {
-      return const Left(ValidationFailure(message: 'Create your group first.'));
+      return const Left(
+        ValidationFailure(message: AppMessage.createGroupFirst),
+      );
     }
     final Zone zone;
     try {
@@ -26,18 +29,13 @@ class CreateZoneUseCase implements UseCase<CreateZoneParams, Unit> {
         radiusM: params.radiusM,
       );
     } on ArgumentError catch (e) {
-      return Left(ValidationFailure(message: e.message.toString()));
+      return Left(ValidationFailure(message: e.message as AppMessage));
     }
 
     final countResult = await _repository.countZones(params.groupId);
     return countResult.fold((failure) async => Left(failure), (count) async {
       if (count >= AppConstants.maxZonesPerGroup) {
-        return const Left(
-          ValidationFailure(
-            message:
-                'You can add up to ${AppConstants.maxZonesPerGroup} zones.',
-          ),
-        );
+        return const Left(ValidationFailure(message: AppMessage.tooManyZones));
       }
       return _repository.createZone(zone);
     });

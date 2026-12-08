@@ -24,12 +24,6 @@ class Alert extends Equatable {
     required this.timestamp,
   });
 
-  String get summary => switch (type) {
-    AlertType.enter => '$userName entered $zoneName',
-    AlertType.exit => '$userName left $zoneName',
-    AlertType.sos => '$userName needs help',
-  };
-
   @override
   List<Object?> get props => [
     type,

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -88,7 +89,8 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
             if (state.status == ZoneFormStatus.failure) {
               showAppToast(
                 context,
-                state.message ?? context.l10n.zoneSaveFailed,
+                state.message?.text(context.l10n) ??
+                    context.l10n.zoneSaveFailed,
               );
             }
           },
@@ -203,7 +205,9 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
                           BaseInput(
                             label: context.l10n.zoneName,
                             controller: _nameController,
-                            validator: Validators.zoneName,
+                            validator: Validators.zoneName.localized(
+                              context.l10n,
+                            ),
                             textInputAction: TextInputAction.done,
                           ),
                           const SizedBox(height: 16),

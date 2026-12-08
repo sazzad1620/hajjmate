@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,7 +22,10 @@ class ScreenGroup extends StatelessWidget {
                 child: CircularProgressIndicator(),
               ),
               GroupStatus.failure => Center(
-                child: Text(state.message ?? context.l10n.groupLoadFailed),
+                child: Text(
+                  state.message?.text(context.l10n) ??
+                      context.l10n.groupLoadFailed,
+                ),
               ),
               GroupStatus.noGroup => GroupForm(user: state.user!),
               GroupStatus.ready => GroupDetails(state: state),

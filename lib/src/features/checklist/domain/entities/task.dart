@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 
 class Task extends Equatable {
@@ -14,7 +15,7 @@ class Task extends Equatable {
     Set<String> doneBy = const {},
   }) : _doneBy = Set.unmodifiable(doneBy) {
     if (title.trim().isEmpty) {
-      throw ArgumentError('Enter a task title.');
+      throw ArgumentError(AppMessage.taskTitleRequired);
     }
   }
 

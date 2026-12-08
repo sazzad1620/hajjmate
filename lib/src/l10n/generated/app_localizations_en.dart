@@ -407,4 +407,172 @@ class AppLocalizationsEn extends AppLocalizations {
   String needsHelp(String name) {
     return '$name needs help';
   }
+
+  @override
+  String get noInternet => 'No internet connection.';
+
+  @override
+  String get authFailed => 'Authentication failed.';
+
+  @override
+  String get permissionDenied => 'Permission was denied.';
+
+  @override
+  String get invalidData => 'The data is not valid.';
+
+  @override
+  String get serverError => 'Server error occurred.';
+
+  @override
+  String get unknownError => 'Something went wrong. Try again.';
+
+  @override
+  String get profileNotFound => 'Your profile was not found.';
+
+  @override
+  String get profileLoadFailed => 'Could not load your profile. Sign in again.';
+
+  @override
+  String get emailNotValid => 'The email address is not valid.';
+
+  @override
+  String get wrongCredentials => 'Email or password is incorrect.';
+
+  @override
+  String get emailInUse => 'This email is already registered.';
+
+  @override
+  String get weakPassword =>
+      'The password is too weak. Use at least 6 characters.';
+
+  @override
+  String get accountDisabled => 'This account has been disabled.';
+
+  @override
+  String get tooManyAttempts => 'Too many attempts. Try again later.';
+
+  @override
+  String get groupNotFound => 'Your group was not found.';
+
+  @override
+  String get groupFull => 'This group is full.';
+
+  @override
+  String get onlyHajjiCanJoin => 'Only a Hajji can join a group.';
+
+  @override
+  String get alreadyInGroup => 'You are already in a group.';
+
+  @override
+  String get noGroupWithCode => 'No group has this code.';
+
+  @override
+  String get onlyLeaderCanCreate => 'Only a leader can create a group.';
+
+  @override
+  String get alreadyHaveGroup => 'You already have a group.';
+
+  @override
+  String get createGroupFirst => 'Create your group first.';
+
+  @override
+  String get joinGroupToShare =>
+      'Join your group first to share your location.';
+
+  @override
+  String get joinGroupToSos => 'Join your group first to send SOS.';
+
+  @override
+  String get locationToSeeSelf => 'Allow location to see yourself.';
+
+  @override
+  String get locationToShare => 'Allow location to share your position.';
+
+  @override
+  String get locationToSos => 'Allow location to send SOS.';
+
+  @override
+  String get locationAllTheTime =>
+      'Allow location all the time to get zone alerts.';
+
+  @override
+  String get locationNotFound => 'Could not find your location. Try again.';
+
+  @override
+  String get tapToPlaceZone => 'Tap the map to place the zone.';
+
+  @override
+  String get zoneNameRequired => 'Enter a zone name.';
+
+  @override
+  String zoneRadiusTooSmall(int value) {
+    return 'The radius must be at least $value m.';
+  }
+
+  @override
+  String tooManyZones(int value) {
+    return 'You can add up to $value zones.';
+  }
+
+  @override
+  String get groupNameRequired => 'Enter a group name.';
+
+  @override
+  String get taskTitleRequired => 'Enter a task title.';
+
+  @override
+  String get nameRequired => 'Enter your name';
+
+  @override
+  String get joinCodeRequired => 'Enter the join code';
+
+  @override
+  String get phoneNotValid => 'Enter a valid phone number';
+
+  @override
+  String get emailRequired => 'Enter a valid email address';
+
+  @override
+  String passwordTooShort(int value) {
+    return 'Use at least $value characters';
+  }
+
+  @override
+  String get zoneAlertTitle => 'Zone alert';
+
+  @override
+  String youEntered(String zone) {
+    return 'You entered $zone';
+  }
+
+  @override
+  String youLeft(String zone) {
+    return 'You left $zone';
+  }
+
+  @override
+  String get unknownZone => 'a zone';
+
+  @override
+  String get sharingOnTitle => 'Location sharing is on';
+
+  @override
+  String get waitingLocation => 'Waiting for your location';
+
+  @override
+  String couldNotSend(String reason) {
+    return 'Could not send: $reason';
+  }
+
+  @override
+  String lastSentAt(String time) {
+    return 'Last sent $time';
+  }
+
+  @override
+  String get watchingTitle => 'Watching group alerts';
+
+  @override
+  String get watchingText =>
+      'You will be told when a Hajji enters or leaves a zone.';
 }

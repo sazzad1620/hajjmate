@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/features/language/presentation/widgets/language_switch.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +58,9 @@ class _ScreenLoginState extends State<ScreenLogin> {
             if (state is LoginSuccess) {
               context.go(AppRoutes.homeFor(state.user.role));
             }
-            if (state is LoginFailure) showAppToast(context, state.message);
+            if (state is LoginFailure) {
+              showAppToast(context, state.message.text(context.l10n));
+            }
           },
           builder: (context, state) {
             return SingleChildScrollView(
@@ -82,14 +85,14 @@ class _ScreenLoginState extends State<ScreenLogin> {
                     BaseInput(
                       label: context.l10n.email,
                       controller: _emailController,
-                      validator: Validators.email,
+                      validator: Validators.email.localized(context.l10n),
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 16),
                     BaseInput(
                       label: context.l10n.password,
                       controller: _passwordController,
-                      validator: Validators.password,
+                      validator: Validators.password.localized(context.l10n),
                       textInputAction: TextInputAction.done,
                       isPassword: true,
                     ),

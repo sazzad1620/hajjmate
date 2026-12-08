@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hajjmate/src/features/auth/domain/entities/user.dart';
 
@@ -26,7 +27,7 @@ class SignUpSuccess extends SignUpState {
 }
 
 class SignUpFailure extends SignUpState {
-  final String message;
+  final AppMessage message;
 
   const SignUpFailure(this.message);
 

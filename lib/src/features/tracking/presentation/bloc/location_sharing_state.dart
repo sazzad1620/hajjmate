@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 
 enum SharingStatus { off, starting, on, failure }
@@ -5,7 +6,7 @@ enum SharingStatus { off, starting, on, failure }
 class LocationSharingState extends Equatable {
   final SharingStatus status;
   final DateTime? lastSentAt;
-  final String? message;
+  final AppMessage? message;
 
   const LocationSharingState({
     this.status = SharingStatus.off,
@@ -17,7 +18,7 @@ class LocationSharingState extends Equatable {
   LocationSharingState copyWith({
     SharingStatus? status,
     DateTime? lastSentAt,
-    String? message,
+    AppMessage? message,
   }) {
     return LocationSharingState(
       status: status ?? this.status,

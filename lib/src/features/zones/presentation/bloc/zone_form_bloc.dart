@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -94,7 +95,7 @@ class ZoneFormBloc extends Bloc<ZoneFormEvent, ZoneFormState> {
       emit(
         state.copyWith(
           status: ZoneFormStatus.failure,
-          message: 'Tap the map to place the zone.',
+          message: AppMessage.tapToPlaceZone,
         ),
       );
       return;
@@ -107,7 +108,7 @@ class ZoneFormBloc extends Bloc<ZoneFormEvent, ZoneFormState> {
       emit(
         state.copyWith(
           status: ZoneFormStatus.failure,
-          message: 'Could not load your profile. Sign in again.',
+          message: AppMessage.profileLoadFailed,
         ),
       );
       return;

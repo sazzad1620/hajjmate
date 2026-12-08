@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -41,7 +42,7 @@ void main() {
     });
 
     test('returns the failure when login fails', () async {
-      const failure = AuthFailure(message: 'Email or password is incorrect.');
+      const failure = AuthFailure(message: AppMessage.wrongCredentials);
       when(
         () => repository.login(params),
       ).thenAnswer((_) async => const Left(failure));

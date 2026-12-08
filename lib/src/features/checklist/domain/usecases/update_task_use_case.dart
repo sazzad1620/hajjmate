@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 // dartz has its own Task.
 import 'package:dartz/dartz.dart' hide Task;
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -22,7 +23,7 @@ class UpdateTaskUseCase implements UseCase<UpdateTaskParams, Unit> {
         doneBy: params.task.doneBy,
       );
     } on ArgumentError catch (e) {
-      return Left(ValidationFailure(message: e.message.toString()));
+      return Left(ValidationFailure(message: e.message as AppMessage));
     }
     return _repository.updateTask(task);
   }

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 // dartz has its own Task.
 import 'package:dartz/dartz.dart' hide Task;
 import 'package:hajjmate/src/core/constants/app_constants.dart';
@@ -15,13 +16,15 @@ class CreateTaskUseCase implements UseCase<CreateTaskParams, Unit> {
   @override
   Future<Either<Failure, Unit>> execute(CreateTaskParams params) async {
     if (params.groupId == AppConstants.defaultGroupId) {
-      return const Left(ValidationFailure(message: 'Create your group first.'));
+      return const Left(
+        ValidationFailure(message: AppMessage.createGroupFirst),
+      );
     }
     final Task task;
     try {
       task = Task(id: '', groupId: params.groupId, title: params.title.trim());
     } on ArgumentError catch (e) {
-      return Left(ValidationFailure(message: e.message.toString()));
+      return Left(ValidationFailure(message: e.message as AppMessage));
     }
     return _repository.createTask(task);
   }

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,7 +21,8 @@ class ScreenHajjiMap extends StatelessWidget {
   ) {
     return switch (state.status) {
       ZoneListStatus.loading => context.l10n.loading,
-      ZoneListStatus.failure => state.message ?? context.l10n.mapLoadFailed,
+      ZoneListStatus.failure =>
+        state.message?.text(context.l10n) ?? context.l10n.mapLoadFailed,
       ZoneListStatus.ready =>
         state.zones.isEmpty
             ? context.l10n.noZonesYet

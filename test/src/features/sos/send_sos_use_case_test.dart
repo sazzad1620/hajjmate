@@ -1,3 +1,7 @@
+import 'dart:ui';
+
+import 'package:hajjmate/src/l10n/l10n.dart';
+import 'package:hajjmate/src/l10n/alert_summary.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hajjmate/src/features/alerts/domain/entities/alert.dart';
@@ -50,7 +54,10 @@ void main() {
         verify(() => alerts.publish(captureAny())).captured.single as Alert;
     expect(alert.type, AlertType.sos);
     expect(alert.position, position);
-    expect(alert.summary, 'Rahim needs help');
+    expect(
+      alert.localizedSummary(lookupAppLocalizations(const Locale('en'))),
+      'Rahim needs help',
+    );
   });
 
   test('sends nothing without location permission', () async {

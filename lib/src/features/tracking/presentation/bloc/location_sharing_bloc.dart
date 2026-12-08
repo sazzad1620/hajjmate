@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -58,7 +59,7 @@ class LocationSharingBloc
       emit(
         state.copyWith(
           status: SharingStatus.failure,
-          message: 'Could not load your profile. Sign in again.',
+          message: AppMessage.profileLoadFailed,
         ),
       );
       return;

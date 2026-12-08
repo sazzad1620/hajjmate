@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -16,9 +17,7 @@ class StartLocationSharingUseCase implements UseCase<StartSharingParams, Unit> {
   Future<Either<Failure, Unit>> execute(StartSharingParams params) async {
     if (params.groupId == AppConstants.defaultGroupId) {
       return const Left(
-        ValidationFailure(
-          message: 'Join your group first to share your location.',
-        ),
+        ValidationFailure(message: AppMessage.joinGroupToShare),
       );
     }
     // A plugin error must become a failure, or the screen would wait forever.
@@ -26,7 +25,7 @@ class StartLocationSharingUseCase implements UseCase<StartSharingParams, Unit> {
       final allowed = await _locationProvider.requestPermissions();
       if (!allowed) {
         return const Left(
-          PermissionFailure(message: 'Allow location to share your position.'),
+          PermissionFailure(message: AppMessage.locationToShare),
         );
       }
 

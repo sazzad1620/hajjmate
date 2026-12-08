@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/features/language/data/load_localizations.dart';
 import 'dart:async';
 
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
@@ -33,6 +34,7 @@ class ForegroundLocationSharingService implements LocationSharingService {
   }) async {
     if (await FlutterForegroundTask.isRunningService) return true;
 
+    final l10n = await loadLocalizations();
     FlutterForegroundTask.init(
       androidNotificationOptions: AndroidNotificationOptions(
         channelId: 'location_sharing',
@@ -55,8 +57,8 @@ class ForegroundLocationSharingService implements LocationSharingService {
 
     final result = await FlutterForegroundTask.startService(
       serviceId: _serviceId,
-      notificationTitle: 'Location sharing is on',
-      notificationText: 'Starting...',
+      notificationTitle: l10n.sharingOnTitle,
+      notificationText: l10n.starting,
       callback: locationServiceCallback,
     );
     return result is ServiceRequestSuccess;

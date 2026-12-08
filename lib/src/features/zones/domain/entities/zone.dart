@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
 import 'package:hajjmate/src/shared/models/coordinates.dart';
@@ -21,12 +22,10 @@ class Zone extends Equatable {
   }) : _centre = centre,
        _radiusM = radiusM {
     if (name.trim().isEmpty) {
-      throw ArgumentError('Enter a zone name.');
+      throw ArgumentError(AppMessage.zoneNameRequired);
     }
     if (radiusM < AppConstants.minZoneRadiusM) {
-      throw ArgumentError(
-        'The radius must be at least ${AppConstants.minZoneRadiusM.round()} m.',
-      );
+      throw ArgumentError(AppMessage.zoneRadiusTooSmall);
     }
   }
 

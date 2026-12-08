@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class ForgotPasswordState extends Equatable {
@@ -20,7 +21,7 @@ class ForgotPasswordSuccess extends ForgotPasswordState {
 }
 
 class ForgotPasswordFailure extends ForgotPasswordState {
-  final String message;
+  final AppMessage message;
 
   const ForgotPasswordFailure(this.message);
 

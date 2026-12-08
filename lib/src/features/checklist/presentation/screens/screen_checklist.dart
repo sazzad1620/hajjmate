@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,7 +52,9 @@ class _Body extends StatelessWidget {
         return const Center(child: CircularProgressIndicator());
       case TaskListStatus.failure:
         return Center(
-          child: Text(state.message ?? context.l10n.tasksLoadFailed),
+          child: Text(
+            state.message?.text(context.l10n) ?? context.l10n.tasksLoadFailed,
+          ),
         );
       case TaskListStatus.ready:
         if (state.tasks.isEmpty) {

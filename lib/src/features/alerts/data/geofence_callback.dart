@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/features/alerts/data/services/localized_zone_event_text.dart';
+import 'package:hajjmate/src/features/language/data/load_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/widgets.dart';
@@ -36,9 +38,11 @@ Future<void> onGeofenceTriggered(GeofenceCallbackParams params) async {
       options: DefaultFirebaseOptions.currentPlatform,
     );
   }
+  final l10n = await loadLocalizations();
   final reportZoneEvent = ReportZoneEventUseCase(
     RealtimeAlertRepository(FirebaseDatabase.instance, ErrorHandler()),
     LocalNotifier(),
+    LocalizedZoneEventText(l10n),
   );
 
   for (final geofence in params.geofences) {
@@ -51,7 +55,7 @@ Future<void> onGeofenceTriggered(GeofenceCallbackParams params) async {
         userId: context.userId,
         userName: context.userName,
         zoneId: geofence.id,
-        zoneName: context.zoneNames[geofence.id] ?? 'a zone',
+        zoneName: context.zoneNames[geofence.id] ?? l10n.unknownZone,
         position: Coordinates(
           latitude: place.latitude,
           longitude: place.longitude,

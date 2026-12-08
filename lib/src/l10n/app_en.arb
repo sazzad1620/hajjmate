@@ -253,5 +253,104 @@
         "type": "String"
       }
     }
-  }
+  },
+  "noInternet": "No internet connection.",
+  "authFailed": "Authentication failed.",
+  "permissionDenied": "Permission was denied.",
+  "invalidData": "The data is not valid.",
+  "serverError": "Server error occurred.",
+  "unknownError": "Something went wrong. Try again.",
+  "profileNotFound": "Your profile was not found.",
+  "profileLoadFailed": "Could not load your profile. Sign in again.",
+  "emailNotValid": "The email address is not valid.",
+  "wrongCredentials": "Email or password is incorrect.",
+  "emailInUse": "This email is already registered.",
+  "weakPassword": "The password is too weak. Use at least 6 characters.",
+  "accountDisabled": "This account has been disabled.",
+  "tooManyAttempts": "Too many attempts. Try again later.",
+  "groupNotFound": "Your group was not found.",
+  "groupFull": "This group is full.",
+  "onlyHajjiCanJoin": "Only a Hajji can join a group.",
+  "alreadyInGroup": "You are already in a group.",
+  "noGroupWithCode": "No group has this code.",
+  "onlyLeaderCanCreate": "Only a leader can create a group.",
+  "alreadyHaveGroup": "You already have a group.",
+  "createGroupFirst": "Create your group first.",
+  "joinGroupToShare": "Join your group first to share your location.",
+  "joinGroupToSos": "Join your group first to send SOS.",
+  "locationToSeeSelf": "Allow location to see yourself.",
+  "locationToShare": "Allow location to share your position.",
+  "locationToSos": "Allow location to send SOS.",
+  "locationAllTheTime": "Allow location all the time to get zone alerts.",
+  "locationNotFound": "Could not find your location. Try again.",
+  "tapToPlaceZone": "Tap the map to place the zone.",
+  "zoneNameRequired": "Enter a zone name.",
+  "zoneRadiusTooSmall": "The radius must be at least {value} m.",
+  "@zoneRadiusTooSmall": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "tooManyZones": "You can add up to {value} zones.",
+  "@tooManyZones": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "groupNameRequired": "Enter a group name.",
+  "taskTitleRequired": "Enter a task title.",
+  "nameRequired": "Enter your name",
+  "joinCodeRequired": "Enter the join code",
+  "phoneNotValid": "Enter a valid phone number",
+  "emailRequired": "Enter a valid email address",
+  "passwordTooShort": "Use at least {value} characters",
+  "@passwordTooShort": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "zoneAlertTitle": "Zone alert",
+  "youEntered": "You entered {zone}",
+  "@youEntered": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "youLeft": "You left {zone}",
+  "@youLeft": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownZone": "a zone",
+  "sharingOnTitle": "Location sharing is on",
+  "waitingLocation": "Waiting for your location",
+  "couldNotSend": "Could not send: {reason}",
+  "@couldNotSend": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSentAt": "Last sent {time}",
+  "@lastSentAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "watchingTitle": "Watching group alerts",
+  "watchingText": "You will be told when a Hajji enters or leaves a zone."
 }

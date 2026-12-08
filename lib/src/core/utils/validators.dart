@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
+
 class Validators {
   Validators._();
 
@@ -6,48 +8,56 @@ class Validators {
 
   static const int minPasswordLength = 6;
 
-  static String? name(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Enter your name';
+  static AppMessage? name(String? value) {
+    if (value == null || value.trim().isEmpty) return AppMessage.nameRequired;
     return null;
   }
 
-  static String? zoneName(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Enter a zone name';
+  static AppMessage? zoneName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return AppMessage.zoneNameRequired;
+    }
     return null;
   }
 
-  static String? taskTitle(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Enter the task';
+  static AppMessage? taskTitle(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return AppMessage.taskTitleRequired;
+    }
     return null;
   }
 
-  static String? groupName(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Enter a group name';
+  static AppMessage? groupName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return AppMessage.groupNameRequired;
+    }
     return null;
   }
 
-  static String? joinCode(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Enter the join code';
+  static AppMessage? joinCode(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return AppMessage.joinCodeRequired;
+    }
     return null;
   }
 
-  static String? phone(String? value) {
+  static AppMessage? phone(String? value) {
     if (value == null || !_phone.hasMatch(value.trim())) {
-      return 'Enter a valid phone number';
+      return AppMessage.phoneNotValid;
     }
     return null;
   }
 
-  static String? email(String? value) {
+  static AppMessage? email(String? value) {
     if (value == null || !_email.hasMatch(value.trim())) {
-      return 'Enter a valid email address';
+      return AppMessage.emailRequired;
     }
     return null;
   }
 
-  static String? password(String? value) {
+  static AppMessage? password(String? value) {
     if (value == null || value.length < minPasswordLength) {
-      return 'Use at least $minPasswordLength characters';
+      return AppMessage.passwordTooShort;
     }
     return null;
   }

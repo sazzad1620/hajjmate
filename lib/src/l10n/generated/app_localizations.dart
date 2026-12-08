@@ -829,6 +829,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} needs help'**
   String needsHelp(String name);
+
+  /// No description provided for @noInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection.'**
+  String get noInternet;
+
+  /// No description provided for @authFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed.'**
+  String get authFailed;
+
+  /// No description provided for @permissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission was denied.'**
+  String get permissionDenied;
+
+  /// No description provided for @invalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'The data is not valid.'**
+  String get invalidData;
+
+  /// No description provided for @serverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error occurred.'**
+  String get serverError;
+
+  /// No description provided for @unknownError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get unknownError;
+
+  /// No description provided for @profileNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile was not found.'**
+  String get profileNotFound;
+
+  /// No description provided for @profileLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your profile. Sign in again.'**
+  String get profileLoadFailed;
+
+  /// No description provided for @emailNotValid.
+  ///
+  /// In en, this message translates to:
+  /// **'The email address is not valid.'**
+  String get emailNotValid;
+
+  /// No description provided for @wrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password is incorrect.'**
+  String get wrongCredentials;
+
+  /// No description provided for @emailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered.'**
+  String get emailInUse;
+
+  /// No description provided for @weakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The password is too weak. Use at least 6 characters.'**
+  String get weakPassword;
+
+  /// No description provided for @accountDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get accountDisabled;
+
+  /// No description provided for @tooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get tooManyAttempts;
+
+  /// No description provided for @groupNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group was not found.'**
+  String get groupNotFound;
+
+  /// No description provided for @groupFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is full.'**
+  String get groupFull;
+
+  /// No description provided for @onlyHajjiCanJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a Hajji can join a group.'**
+  String get onlyHajjiCanJoin;
+
+  /// No description provided for @alreadyInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in a group.'**
+  String get alreadyInGroup;
+
+  /// No description provided for @noGroupWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'No group has this code.'**
+  String get noGroupWithCode;
+
+  /// No description provided for @onlyLeaderCanCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a leader can create a group.'**
+  String get onlyLeaderCanCreate;
+
+  /// No description provided for @alreadyHaveGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a group.'**
+  String get alreadyHaveGroup;
+
+  /// No description provided for @createGroupFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your group first.'**
+  String get createGroupFirst;
+
+  /// No description provided for @joinGroupToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your group first to share your location.'**
+  String get joinGroupToShare;
+
+  /// No description provided for @joinGroupToSos.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your group first to send SOS.'**
+  String get joinGroupToSos;
+
+  /// No description provided for @locationToSeeSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location to see yourself.'**
+  String get locationToSeeSelf;
+
+  /// No description provided for @locationToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location to share your position.'**
+  String get locationToShare;
+
+  /// No description provided for @locationToSos.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location to send SOS.'**
+  String get locationToSos;
+
+  /// No description provided for @locationAllTheTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location all the time to get zone alerts.'**
+  String get locationAllTheTime;
+
+  /// No description provided for @locationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find your location. Try again.'**
+  String get locationNotFound;
+
+  /// No description provided for @tapToPlaceZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to place the zone.'**
+  String get tapToPlaceZone;
+
+  /// No description provided for @zoneNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a zone name.'**
+  String get zoneNameRequired;
+
+  /// No description provided for @zoneRadiusTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'The radius must be at least {value} m.'**
+  String zoneRadiusTooSmall(int value);
+
+  /// No description provided for @tooManyZones.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to {value} zones.'**
+  String tooManyZones(int value);
+
+  /// No description provided for @groupNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a group name.'**
+  String get groupNameRequired;
+
+  /// No description provided for @taskTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a task title.'**
+  String get taskTitleRequired;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get nameRequired;
+
+  /// No description provided for @joinCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the join code'**
+  String get joinCodeRequired;
+
+  /// No description provided for @phoneNotValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number'**
+  String get phoneNotValid;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get emailRequired;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {value} characters'**
+  String passwordTooShort(int value);
+
+  /// No description provided for @zoneAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone alert'**
+  String get zoneAlertTitle;
+
+  /// No description provided for @youEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'You entered {zone}'**
+  String youEntered(String zone);
+
+  /// No description provided for @youLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You left {zone}'**
+  String youLeft(String zone);
+
+  /// No description provided for @unknownZone.
+  ///
+  /// In en, this message translates to:
+  /// **'a zone'**
+  String get unknownZone;
+
+  /// No description provided for @sharingOnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location sharing is on'**
+  String get sharingOnTitle;
+
+  /// No description provided for @waitingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your location'**
+  String get waitingLocation;
+
+  /// No description provided for @couldNotSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send: {reason}'**
+  String couldNotSend(String reason);
+
+  /// No description provided for @lastSentAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sent {time}'**
+  String lastSentAt(String time);
+
+  /// No description provided for @watchingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching group alerts'**
+  String get watchingTitle;
+
+  /// No description provided for @watchingText.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be told when a Hajji enters or leaves a zone.'**
+  String get watchingText;
 }
 
 class _AppLocalizationsDelegate

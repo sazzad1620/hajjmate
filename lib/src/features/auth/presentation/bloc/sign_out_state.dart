@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class SignOutState extends Equatable {
@@ -20,7 +21,7 @@ class SignOutSuccess extends SignOutState {
 }
 
 class SignOutFailure extends SignOutState {
-  final String message;
+  final AppMessage message;
 
   const SignOutFailure(this.message);
 

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
 import 'package:hajjmate/src/core/interfaces/use_case.dart';
@@ -19,25 +20,19 @@ class SendSosUseCase implements UseCase<User, Unit> {
   @override
   Future<Either<Failure, Unit>> execute(User user) async {
     if (!user.hasGroup) {
-      return const Left(
-        ValidationFailure(message: 'Join your group first to send SOS.'),
-      );
+      return const Left(ValidationFailure(message: AppMessage.joinGroupToSos));
     }
 
     final Coordinates position;
     try {
       if (!await _locationProvider.requestPermissions()) {
-        return const Left(
-          PermissionFailure(message: 'Allow location to send SOS.'),
-        );
+        return const Left(PermissionFailure(message: AppMessage.locationToSos));
       }
       position = await _locationProvider.currentPosition().timeout(
         _positionTimeout,
       );
     } catch (_) {
-      return const Left(
-        UnknownFailure(message: 'Could not find your location. Try again.'),
-      );
+      return const Left(UnknownFailure(message: AppMessage.locationNotFound));
     }
 
     return _alertRepository.publish(

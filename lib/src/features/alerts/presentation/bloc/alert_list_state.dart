@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hajjmate/src/features/alerts/domain/entities/alert.dart';
 
@@ -6,7 +7,7 @@ enum AlertListStatus { loading, ready, failure }
 class AlertListState extends Equatable {
   final AlertListStatus status;
   final List<Alert> alerts;
-  final String? message;
+  final AppMessage? message;
 
   const AlertListState({
     this.status = AlertListStatus.loading,

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
 import 'package:hajjmate/src/core/interfaces/use_case.dart';
@@ -19,12 +20,12 @@ class CreateGroupUseCase implements UseCase<CreateGroupParams, Unit> {
   Future<Either<Failure, Unit>> execute(CreateGroupParams params) async {
     if (params.user.role != Role.leader) {
       return const Left(
-        ValidationFailure(message: 'Only a leader can create a group.'),
+        ValidationFailure(message: AppMessage.onlyLeaderCanCreate),
       );
     }
     if (params.user.hasGroup) {
       return const Left(
-        ValidationFailure(message: 'You already have a group.'),
+        ValidationFailure(message: AppMessage.alreadyHaveGroup),
       );
     }
 
@@ -39,7 +40,7 @@ class CreateGroupUseCase implements UseCase<CreateGroupParams, Unit> {
           leaderId: params.user.id,
         );
       } on ArgumentError catch (e) {
-        return Left(ValidationFailure(message: e.message.toString()));
+        return Left(ValidationFailure(message: e.message as AppMessage));
       }
       final result = await _repository.createGroup(group);
       if (result.isLeft() || result.getOrElse(() => false)) {

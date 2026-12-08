@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hajjmate/src/features/checklist/domain/entities/task.dart';
 import 'package:hajjmate/src/features/group/domain/entities/group_member.dart';
@@ -10,7 +11,7 @@ class TaskListState extends Equatable {
 
   // The Hajjis of the group.
   final List<GroupMember> members;
-  final String? message;
+  final AppMessage? message;
 
   const TaskListState({
     this.status = TaskListStatus.loading,
@@ -23,7 +24,7 @@ class TaskListState extends Equatable {
     TaskListStatus? status,
     List<Task>? tasks,
     List<GroupMember>? members,
-    String? message,
+    AppMessage? message,
   }) {
     return TaskListState(
       status: status ?? this.status,

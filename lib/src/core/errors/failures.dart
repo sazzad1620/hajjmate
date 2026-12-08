@@ -1,7 +1,8 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class Failure extends Equatable {
-  final String message;
+  final AppMessage message;
 
   const Failure({required this.message});
 
@@ -10,25 +11,25 @@ abstract class Failure extends Equatable {
 }
 
 class NetworkFailure extends Failure {
-  const NetworkFailure({super.message = 'No internet connection.'});
+  const NetworkFailure({super.message = AppMessage.noInternet});
 }
 
 class AuthFailure extends Failure {
-  const AuthFailure({super.message = 'Authentication failed.'});
+  const AuthFailure({super.message = AppMessage.authFailed});
 }
 
 class PermissionFailure extends Failure {
-  const PermissionFailure({super.message = 'Permission was denied.'});
+  const PermissionFailure({super.message = AppMessage.permissionDenied});
 }
 
 class ValidationFailure extends Failure {
-  const ValidationFailure({super.message = 'The data is not valid.'});
+  const ValidationFailure({super.message = AppMessage.invalidData});
 }
 
 class ServerFailure extends Failure {
-  const ServerFailure({super.message = 'Server error occurred.'});
+  const ServerFailure({super.message = AppMessage.serverError});
 }
 
 class UnknownFailure extends Failure {
-  const UnknownFailure({super.message = 'Something went wrong. Try again.'});
+  const UnknownFailure({super.message = AppMessage.unknownError});
 }

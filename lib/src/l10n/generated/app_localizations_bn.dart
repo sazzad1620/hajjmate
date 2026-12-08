@@ -406,4 +406,172 @@ class AppLocalizationsBn extends AppLocalizations {
   String needsHelp(String name) {
     return '$name-এর সাহায্য দরকার';
   }
+
+  @override
+  String get noInternet => 'ইন্টারনেট সংযোগ নেই।';
+
+  @override
+  String get authFailed => 'সাইন ইন করা যায়নি।';
+
+  @override
+  String get permissionDenied => 'অনুমতি দেওয়া হয়নি।';
+
+  @override
+  String get invalidData => 'দেওয়া তথ্য সঠিক নয়।';
+
+  @override
+  String get serverError => 'সার্ভারে সমস্যা হয়েছে।';
+
+  @override
+  String get unknownError => 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+
+  @override
+  String get profileNotFound => 'আপনার প্রোফাইল পাওয়া যায়নি।';
+
+  @override
+  String get profileLoadFailed => 'প্রোফাইল আনা যায়নি। আবার সাইন ইন করুন।';
+
+  @override
+  String get emailNotValid => 'ইমেইল ঠিকানাটি সঠিক নয়।';
+
+  @override
+  String get wrongCredentials => 'ইমেইল বা পাসওয়ার্ড ভুল।';
+
+  @override
+  String get emailInUse => 'এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে।';
+
+  @override
+  String get weakPassword => 'পাসওয়ার্ড দুর্বল। অন্তত ৬টি অক্ষর দিন।';
+
+  @override
+  String get accountDisabled => 'এই অ্যাকাউন্টটি বন্ধ করা হয়েছে।';
+
+  @override
+  String get tooManyAttempts =>
+      'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।';
+
+  @override
+  String get groupNotFound => 'আপনার দল পাওয়া যায়নি।';
+
+  @override
+  String get groupFull => 'এই দলে আর জায়গা নেই।';
+
+  @override
+  String get onlyHajjiCanJoin => 'শুধু হাজী দলে যোগ দিতে পারেন।';
+
+  @override
+  String get alreadyInGroup => 'আপনি আগে থেকেই একটি দলে আছেন।';
+
+  @override
+  String get noGroupWithCode => 'এই কোডের কোনো দল নেই।';
+
+  @override
+  String get onlyLeaderCanCreate => 'শুধু দলনেতা দল তৈরি করতে পারেন।';
+
+  @override
+  String get alreadyHaveGroup => 'আপনার দল আগে থেকেই আছে।';
+
+  @override
+  String get createGroupFirst => 'আগে আপনার দল তৈরি করুন।';
+
+  @override
+  String get joinGroupToShare => 'লোকেশন শেয়ার করতে আগে দলে যোগ দিন।';
+
+  @override
+  String get joinGroupToSos => 'SOS পাঠাতে আগে দলে যোগ দিন।';
+
+  @override
+  String get locationToSeeSelf => 'নিজের অবস্থান দেখতে লোকেশনের অনুমতি দিন।';
+
+  @override
+  String get locationToShare => 'অবস্থান শেয়ার করতে লোকেশনের অনুমতি দিন।';
+
+  @override
+  String get locationToSos => 'SOS পাঠাতে লোকেশনের অনুমতি দিন।';
+
+  @override
+  String get locationAllTheTime =>
+      'জোন অ্যালার্ট পেতে লোকেশন \"সবসময়\" চালু রাখুন।';
+
+  @override
+  String get locationNotFound =>
+      'আপনার অবস্থান পাওয়া যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get tapToPlaceZone => 'জোন বসাতে ম্যাপে চাপ দিন।';
+
+  @override
+  String get zoneNameRequired => 'জোনের নাম লিখুন।';
+
+  @override
+  String zoneRadiusTooSmall(int value) {
+    return 'ব্যাসার্ধ অন্তত $value মিটার হতে হবে।';
+  }
+
+  @override
+  String tooManyZones(int value) {
+    return 'সর্বোচ্চ $valueটি জোন যোগ করা যায়।';
+  }
+
+  @override
+  String get groupNameRequired => 'দলের নাম লিখুন।';
+
+  @override
+  String get taskTitleRequired => 'কাজটি লিখুন।';
+
+  @override
+  String get nameRequired => 'আপনার নাম লিখুন';
+
+  @override
+  String get joinCodeRequired => 'যোগ দেওয়ার কোড লিখুন';
+
+  @override
+  String get phoneNotValid => 'সঠিক ফোন নম্বর দিন';
+
+  @override
+  String get emailRequired => 'সঠিক ইমেইল ঠিকানা দিন';
+
+  @override
+  String passwordTooShort(int value) {
+    return 'অন্তত $valueটি অক্ষর দিন';
+  }
+
+  @override
+  String get zoneAlertTitle => 'জোন অ্যালার্ট';
+
+  @override
+  String youEntered(String zone) {
+    return 'আপনি $zone জোনে ঢুকেছেন';
+  }
+
+  @override
+  String youLeft(String zone) {
+    return 'আপনি $zone জোন থেকে বের হয়েছেন';
+  }
+
+  @override
+  String get unknownZone => 'একটি';
+
+  @override
+  String get sharingOnTitle => 'লোকেশন শেয়ার চালু আছে';
+
+  @override
+  String get waitingLocation => 'আপনার অবস্থানের অপেক্ষা';
+
+  @override
+  String couldNotSend(String reason) {
+    return 'পাঠানো যায়নি: $reason';
+  }
+
+  @override
+  String lastSentAt(String time) {
+    return 'শেষ পাঠানো $time';
+  }
+
+  @override
+  String get watchingTitle => 'দলের অ্যালার্ট দেখা হচ্ছে';
+
+  @override
+  String get watchingText =>
+      'কোনো হাজী জোনে ঢুকলে বা বের হলে আপনাকে জানানো হবে।';
 }

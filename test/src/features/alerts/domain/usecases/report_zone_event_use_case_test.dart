@@ -1,3 +1,7 @@
+import 'dart:ui';
+
+import 'package:hajjmate/src/l10n/l10n.dart';
+import 'package:hajjmate/src/features/alerts/data/services/localized_zone_event_text.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -32,7 +36,11 @@ void main() {
   setUp(() {
     repository = MockAlertRepository();
     notifier = MockNotifier();
-    useCase = ReportZoneEventUseCase(repository, notifier);
+    useCase = ReportZoneEventUseCase(
+      repository,
+      notifier,
+      LocalizedZoneEventText(lookupAppLocalizations(const Locale('en'))),
+    );
     when(
       () => notifier.show(
         title: any(named: 'title'),

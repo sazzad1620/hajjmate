@@ -1,3 +1,7 @@
+import 'dart:ui';
+
+import 'package:hajjmate/src/l10n/l10n.dart';
+import 'package:hajjmate/src/l10n/alert_summary.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hajjmate/src/features/alerts/data/models/alert_model.dart';
 import 'package:hajjmate/src/features/alerts/domain/entities/alert.dart';
@@ -53,7 +57,7 @@ void main() {
     });
   });
 
-  group('Alert.summary', () {
+  group('Alert summary', () {
     test('names the Hajji, the action and the zone', () {
       final alert = Alert(
         type: AlertType.exit,
@@ -66,7 +70,10 @@ void main() {
         timestamp: DateTime(2026, 11, 25),
       );
 
-      expect(alert.summary, 'Rahim left Hotel');
+      expect(
+        alert.localizedSummary(lookupAppLocalizations(const Locale('en'))),
+        'Rahim left Hotel',
+      );
     });
   });
 }

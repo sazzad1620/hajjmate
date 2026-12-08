@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
@@ -10,7 +11,7 @@ class ErrorHandler {
     if (error is FirebaseAuthException) return _fromAuth(error);
     if (error is FirebaseException) return _fromFirebase(error);
     if (error is ProfileNotFoundException) {
-      return const AuthFailure(message: 'Your profile was not found.');
+      return const AuthFailure(message: AppMessage.profileNotFound);
     }
     return const UnknownFailure();
   }
@@ -18,22 +19,16 @@ class ErrorHandler {
   Failure _fromAuth(FirebaseAuthException error) {
     return switch (error.code) {
       'network-request-failed' => const NetworkFailure(),
-      'invalid-email' => const AuthFailure(
-        message: 'The email address is not valid.',
-      ),
+      'invalid-email' => const AuthFailure(message: AppMessage.emailNotValid),
       'user-not-found' || 'wrong-password' || 'invalid-credential' =>
-        const AuthFailure(message: 'Email or password is incorrect.'),
+        const AuthFailure(message: AppMessage.wrongCredentials),
       'email-already-in-use' => const AuthFailure(
-        message: 'This email is already registered.',
+        message: AppMessage.emailInUse,
       ),
-      'weak-password' => const AuthFailure(
-        message: 'The password is too weak. Use at least 6 characters.',
-      ),
-      'user-disabled' => const AuthFailure(
-        message: 'This account has been disabled.',
-      ),
+      'weak-password' => const AuthFailure(message: AppMessage.weakPassword),
+      'user-disabled' => const AuthFailure(message: AppMessage.accountDisabled),
       'too-many-requests' => const AuthFailure(
-        message: 'Too many attempts. Try again later.',
+        message: AppMessage.tooManyAttempts,
       ),
       _ => const AuthFailure(),
     };

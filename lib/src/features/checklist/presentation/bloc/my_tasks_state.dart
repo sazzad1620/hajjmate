@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hajjmate/src/features/checklist/domain/entities/task.dart';
 
@@ -7,7 +8,7 @@ class MyTasksState extends Equatable {
   final MyTasksStatus status;
   final List<Task> tasks;
   final String userId;
-  final String? message;
+  final AppMessage? message;
 
   const MyTasksState({
     this.status = MyTasksStatus.loading,
@@ -22,7 +23,7 @@ class MyTasksState extends Equatable {
     MyTasksStatus? status,
     List<Task>? tasks,
     String? userId,
-    String? message,
+    AppMessage? message,
   }) {
     return MyTasksState(
       status: status ?? this.status,

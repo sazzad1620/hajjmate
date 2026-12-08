@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +15,8 @@ class ScreenLeaderMap extends StatelessWidget {
   String _summary(BuildContext context, GroupMapState state) {
     return switch (state.status) {
       MapStatus.loading => context.l10n.loading,
-      MapStatus.failure => state.message ?? context.l10n.mapLoadFailed,
+      MapStatus.failure =>
+        state.message?.text(context.l10n) ?? context.l10n.mapLoadFailed,
       MapStatus.ready =>
         state.members.isEmpty
             ? context.l10n.noOneSharing

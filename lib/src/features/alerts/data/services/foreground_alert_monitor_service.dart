@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/features/language/data/load_localizations.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:hajjmate/src/features/alerts/data/services/alert_task_handler.dart';
 import 'package:hajjmate/src/features/alerts/domain/services/alert_monitor_service.dart';
@@ -13,6 +14,7 @@ class ForegroundAlertMonitorService implements AlertMonitorService {
     // Without it the service runs, but no alert can be shown.
     await Permission.notification.request();
 
+    final l10n = await loadLocalizations();
     FlutterForegroundTask.init(
       androidNotificationOptions: AndroidNotificationOptions(
         channelId: 'alert_monitoring',
@@ -35,9 +37,8 @@ class ForegroundAlertMonitorService implements AlertMonitorService {
     final result = await FlutterForegroundTask.startService(
       serviceId: _serviceId,
       serviceTypes: [ForegroundServiceTypes.dataSync],
-      notificationTitle: 'Watching group alerts',
-      notificationText:
-          'You will be told when a Hajji enters or leaves a zone.',
+      notificationTitle: l10n.watchingTitle,
+      notificationText: l10n.watchingText,
       callback: alertServiceCallback,
     );
     return result is ServiceRequestSuccess;

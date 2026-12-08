@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/features/auth/domain/usecases/get_current_user_use_case.dart';
 import 'package:hajjmate/src/features/sos/domain/usecases/send_sos_use_case.dart';
@@ -23,7 +24,7 @@ class SosBloc extends Bloc<SosEvent, SosState> {
       emit(
         const SosState(
           status: SosStatus.failure,
-          message: 'Could not load your profile. Sign in again.',
+          message: AppMessage.profileLoadFailed,
         ),
       );
       return;

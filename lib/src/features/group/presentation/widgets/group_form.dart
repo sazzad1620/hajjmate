@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -50,7 +51,10 @@ class _GroupFormState extends State<GroupForm> {
           context.go(AppRoutes.splash);
         }
         if (state.status == GroupFormStatus.failure) {
-          showAppToast(context, state.message ?? context.l10n.somethingWrong);
+          showAppToast(
+            context,
+            state.message?.text(context.l10n) ?? context.l10n.somethingWrong,
+          );
         }
       },
       builder: (context, state) {
@@ -71,9 +75,9 @@ class _GroupFormState extends State<GroupForm> {
                     ? context.l10n.groupName
                     : context.l10n.joinCode,
                 controller: _input,
-                validator: _isLeader
-                    ? Validators.groupName
-                    : Validators.joinCode,
+                validator:
+                    (_isLeader ? Validators.groupName : Validators.joinCode)
+                        .localized(context.l10n),
                 textInputAction: TextInputAction.done,
               ),
               const SizedBox(height: 24),

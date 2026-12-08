@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 // dartz has its own Task.
 import 'package:dartz/dartz.dart' hide Task;
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -54,7 +55,7 @@ class TaskFormBloc extends Bloc<TaskFormEvent, TaskFormState> {
       emit(
         const TaskFormState(
           status: TaskFormStatus.failure,
-          message: 'Could not load your profile. Sign in again.',
+          message: AppMessage.profileLoadFailed,
         ),
       );
       return;

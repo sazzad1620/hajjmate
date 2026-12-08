@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
@@ -65,7 +66,7 @@ class FirestoreGroupRepository implements GroupRepository {
       final snapshot = await _groups.doc(groupId).get().timeout(_timeout);
       final data = snapshot.data();
       if (data == null) {
-        return const Left(ServerFailure(message: 'Your group was not found.'));
+        return const Left(ServerFailure(message: AppMessage.groupNotFound));
       }
       return Right(GroupModel.fromMap(id: snapshot.id, map: data).group);
     } catch (e) {
@@ -111,7 +112,7 @@ class FirestoreGroupRepository implements GroupRepository {
           .timeout(_timeout);
       return joined
           ? const Right(unit)
-          : const Left(ValidationFailure(message: 'This group is full.'));
+          : const Left(ValidationFailure(message: AppMessage.groupFull));
     } catch (e) {
       return Left(_errorHandler.handle(e));
     }

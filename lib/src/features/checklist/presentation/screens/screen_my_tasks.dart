@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,7 +22,8 @@ class ScreenMyTasks extends StatelessWidget {
           child: BlocConsumer<MyTasksBloc, MyTasksState>(
             listenWhen: (before, after) =>
                 after.message != null && after.status == MyTasksStatus.ready,
-            listener: (context, state) => showAppToast(context, state.message!),
+            listener: (context, state) =>
+                showAppToast(context, state.message!.text(context.l10n)),
             builder: (context, state) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,7 +59,9 @@ class _Body extends StatelessWidget {
         return const Center(child: CircularProgressIndicator());
       case MyTasksStatus.failure:
         return Center(
-          child: Text(state.message ?? context.l10n.tasksLoadFailed),
+          child: Text(
+            state.message?.text(context.l10n) ?? context.l10n.tasksLoadFailed,
+          ),
         );
       case MyTasksStatus.noGroup:
         return const Align(

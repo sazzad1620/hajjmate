@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -27,7 +28,7 @@ class GroupBloc extends Bloc<GroupEvent, GroupState> {
       emit(
         const GroupState(
           status: GroupStatus.failure,
-          message: 'Could not load your profile. Sign in again.',
+          message: AppMessage.profileLoadFailed,
         ),
       );
       return;

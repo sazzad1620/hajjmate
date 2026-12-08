@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
+import 'package:hajjmate/src/features/language/data/load_localizations.dart';
 import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -55,6 +57,7 @@ class LocationTaskHandler extends TaskHandler {
   }
 
   Future<void> _sendLocation() async {
+    final l10n = await loadLocalizations();
     try {
       final position = await _locationProvider.currentPosition();
       final now = DateTime.now();
@@ -68,16 +71,16 @@ class LocationTaskHandler extends TaskHandler {
         ),
       );
       await result.fold(
-        (failure) => _showStatus('Could not send: ${failure.message}'),
+        (failure) => _showStatus(l10n.couldNotSend(failure.message.text(l10n))),
         (_) async {
           FlutterForegroundTask.sendDataToMain({
             sentAtKey: now.millisecondsSinceEpoch,
           });
-          await _showStatus('Last sent ${TimeFormatter.clock(now)}');
+          await _showStatus(l10n.lastSentAt(TimeFormatter.clock(now)));
         },
       );
     } catch (_) {
-      await _showStatus('Waiting for your location');
+      await _showStatus(l10n.waitingLocation);
     }
   }
 

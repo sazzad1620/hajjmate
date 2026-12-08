@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/features/language/presentation/widgets/language_switch.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +69,9 @@ class _ScreenSignUpState extends State<ScreenSignUp> {
             if (state is SignUpSuccess) {
               context.go(AppRoutes.homeFor(state.user.role));
             }
-            if (state is SignUpFailure) showAppToast(context, state.message);
+            if (state is SignUpFailure) {
+              showAppToast(context, state.message.text(context.l10n));
+            }
           },
           builder: (context, state) {
             final isSubmitting = state is SignUpSubmitting;
@@ -95,27 +98,27 @@ class _ScreenSignUpState extends State<ScreenSignUp> {
                     BaseInput(
                       label: context.l10n.fullName,
                       controller: _nameController,
-                      validator: Validators.name,
+                      validator: Validators.name.localized(context.l10n),
                     ),
                     const SizedBox(height: 16),
                     BaseInput(
                       label: context.l10n.phoneNumber,
                       controller: _phoneController,
-                      validator: Validators.phone,
+                      validator: Validators.phone.localized(context.l10n),
                       keyboardType: TextInputType.phone,
                     ),
                     const SizedBox(height: 16),
                     BaseInput(
                       label: context.l10n.email,
                       controller: _emailController,
-                      validator: Validators.email,
+                      validator: Validators.email.localized(context.l10n),
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 16),
                     BaseInput(
                       label: context.l10n.password,
                       controller: _passwordController,
-                      validator: Validators.password,
+                      validator: Validators.password.localized(context.l10n),
                       textInputAction: TextInputAction.done,
                       isPassword: true,
                     ),

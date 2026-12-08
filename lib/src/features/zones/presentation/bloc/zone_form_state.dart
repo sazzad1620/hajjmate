@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
 import 'package:hajjmate/src/features/zones/domain/entities/zone.dart';
@@ -15,7 +16,7 @@ class ZoneFormState extends Equatable {
   final Zone? editingZone;
   final double radiusM;
   final ZoneFormStatus status;
-  final String? message;
+  final AppMessage? message;
 
   const ZoneFormState({
     this.centre,
@@ -32,7 +33,7 @@ class ZoneFormState extends Equatable {
     Zone? editingZone,
     double? radiusM,
     ZoneFormStatus? status,
-    String? message,
+    AppMessage? message,
   }) {
     return ZoneFormState(
       centre: centre ?? this.centre,

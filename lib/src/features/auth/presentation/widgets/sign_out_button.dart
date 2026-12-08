@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,7 +21,9 @@ class SignOutButton extends StatelessWidget {
       child: BlocConsumer<SignOutBloc, SignOutState>(
         listener: (context, state) {
           if (state is SignOutSuccess) context.go(AppRoutes.login);
-          if (state is SignOutFailure) showAppToast(context, state.message);
+          if (state is SignOutFailure) {
+            showAppToast(context, state.message.text(context.l10n));
+          }
         },
         builder: (context, state) {
           return BaseButton(

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
 import 'package:hajjmate/src/features/auth/domain/entities/user.dart';
@@ -43,7 +44,7 @@ class GeofenceSyncBloc extends Bloc<GeofenceSyncEvent, GeofenceSyncState> {
       emit(
         const GeofenceSyncState(
           status: GeofenceSyncStatus.failure,
-          message: 'Could not load your profile. Sign in again.',
+          message: AppMessage.profileLoadFailed,
         ),
       );
       return;

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -59,7 +60,9 @@ class LocationSharingCard extends StatelessWidget {
           current.status == SharingStatus.failure &&
           previous.status != SharingStatus.failure,
       listener: (context, state) {
-        if (state.message != null) showAppToast(context, state.message!);
+        if (state.message != null) {
+          showAppToast(context, state.message!.text(context.l10n));
+        }
       },
       builder: (context, state) {
         final isOn = state.status == SharingStatus.on;

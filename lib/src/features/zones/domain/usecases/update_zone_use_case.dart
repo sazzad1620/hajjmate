@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
 import 'package:hajjmate/src/core/interfaces/use_case.dart';
@@ -23,7 +24,7 @@ class UpdateZoneUseCase implements UseCase<UpdateZoneParams, Unit> {
       );
     } on ArgumentError catch (e) {
       return Future.value(
-        Left(ValidationFailure(message: e.message.toString())),
+        Left(ValidationFailure(message: e.message as AppMessage)),
       );
     }
     return _repository.updateZone(zone);

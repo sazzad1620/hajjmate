@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -114,7 +115,9 @@ void main() {
         () => watchZones.execute(any()),
       ).thenAnswer((_) => Stream.value(Right([zone])));
       when(() => sync.execute(any())).thenAnswer(
-        (_) async => const Left(PermissionFailure(message: 'Allow it.')),
+        (_) async => const Left(
+          PermissionFailure(message: AppMessage.locationAllTheTime),
+        ),
       );
 
       bloc.add(const GeofenceSyncStarted());
@@ -124,7 +127,7 @@ void main() {
         emits(
           const GeofenceSyncState(
             status: GeofenceSyncStatus.permissionMissing,
-            message: 'Allow it.',
+            message: AppMessage.locationAllTheTime,
           ),
         ),
       );

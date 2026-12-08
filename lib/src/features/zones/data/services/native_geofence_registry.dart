@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hajjmate/src/core/errors/error_handler.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -29,9 +30,7 @@ class NativeGeofenceRegistry implements GeofenceRegistry {
     try {
       if (!await Permission.locationAlways.isGranted) {
         return const Left(
-          PermissionFailure(
-            message: 'Allow location all the time to get zone alerts.',
-          ),
+          PermissionFailure(message: AppMessage.locationAllTheTime),
         );
       }
       await _ensureInitialized();

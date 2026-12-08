@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/l10n/alert_summary.dart';
+import 'package:hajjmate/src/features/language/data/load_localizations.dart';
 import 'dart:async';
 
 import 'package:dartz/dartz.dart';
@@ -49,9 +51,11 @@ class AlertTaskHandler extends TaskHandler {
     final alert = result.fold((_) => null, (alert) => alert);
     if (alert == null) return;
     try {
+      // Read each time, so a language change applies to the next alert.
+      final l10n = await loadLocalizations();
       await _notifier.show(
-        title: alert.type == AlertType.sos ? 'SOS' : 'Zone alert',
-        body: alert.summary,
+        title: alert.type == AlertType.sos ? 'SOS' : l10n.zoneAlertTitle,
+        body: alert.localizedSummary(l10n),
       );
     } catch (_) {}
   }

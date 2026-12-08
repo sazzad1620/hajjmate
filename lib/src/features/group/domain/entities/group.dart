@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
 
@@ -17,7 +18,7 @@ class Group extends Equatable {
     required this.leaderId,
     this.memberCount = 0,
   }) {
-    if (name.trim().isEmpty) throw ArgumentError('Enter a group name.');
+    if (name.trim().isEmpty) throw ArgumentError(AppMessage.groupNameRequired);
   }
 
   bool get isFull => memberCount >= AppConstants.maxGroupMembers;

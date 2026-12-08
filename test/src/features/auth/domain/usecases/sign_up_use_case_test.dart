@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -48,7 +49,7 @@ void main() {
     });
 
     test('returns the failure when the email is already registered', () async {
-      const failure = AuthFailure(message: 'This email is already registered.');
+      const failure = AuthFailure(message: AppMessage.emailInUse);
       when(
         () => repository.signUp(params),
       ).thenAnswer((_) async => const Left(failure));

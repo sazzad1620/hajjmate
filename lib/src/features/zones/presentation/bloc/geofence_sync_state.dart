@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 
 enum GeofenceSyncStatus { syncing, active, permissionMissing, failure }
@@ -6,7 +7,7 @@ class GeofenceSyncState extends Equatable {
   final GeofenceSyncStatus status;
 
   final int registeredCount;
-  final String? message;
+  final AppMessage? message;
 
   const GeofenceSyncState({
     this.status = GeofenceSyncStatus.syncing,

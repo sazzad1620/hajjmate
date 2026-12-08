@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -50,7 +51,7 @@ class _ScreenForgotPasswordState extends State<ScreenForgotPassword> {
               context.pop();
             }
             if (state is ForgotPasswordFailure) {
-              showAppToast(context, state.message);
+              showAppToast(context, state.message.text(context.l10n));
             }
           },
           builder: (context, state) {
@@ -72,7 +73,7 @@ class _ScreenForgotPasswordState extends State<ScreenForgotPassword> {
                     BaseInput(
                       label: context.l10n.email,
                       controller: _emailController,
-                      validator: Validators.email,
+                      validator: Validators.email.localized(context.l10n),
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.done,
                     ),

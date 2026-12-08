@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hajjmate/src/features/auth/domain/entities/user.dart';
 import 'package:hajjmate/src/features/group/domain/entities/group.dart';
@@ -10,7 +11,7 @@ class GroupState extends Equatable {
   final User? user;
   final Group? group;
   final List<GroupMember> members;
-  final String? message;
+  final AppMessage? message;
 
   const GroupState({
     this.status = GroupStatus.loading,

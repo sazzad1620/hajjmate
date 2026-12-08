@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
@@ -51,7 +52,7 @@ void main() {
     });
 
     test('returns the failure when the profile cannot be loaded', () async {
-      const failure = AuthFailure(message: 'Your profile was not found.');
+      const failure = AuthFailure(message: AppMessage.profileNotFound);
       when(
         () => repository.getCurrentUser(),
       ).thenAnswer((_) async => const Left<Failure, User?>(failure));
