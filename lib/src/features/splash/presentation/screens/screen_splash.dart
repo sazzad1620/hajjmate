@@ -23,6 +23,8 @@ class ScreenSplash extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              Image.asset('assets/images/logo.png', width: 120),
+              const SizedBox(height: 16),
               Text(
                 AppConstants.appName,
                 style: Theme.of(context).textTheme.headlineMedium,

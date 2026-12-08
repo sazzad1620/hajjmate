@@ -583,4 +583,63 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get signOutBody => 'আবার ঢুকতে ইমেইল আর পাসওয়ার্ড লাগবে।';
+
+  @override
+  String get today => 'আজ';
+
+  @override
+  String get yesterday => 'গতকাল';
+
+  @override
+  String edited(String day) {
+    return 'সম্পাদিত: $day';
+  }
+
+  @override
+  String get scanQr => 'QR স্ক্যান করুন';
+
+  @override
+  String get scanToJoin => 'হাজীরা এটি স্ক্যান করে যোগ দিতে পারবেন';
+
+  @override
+  String get orEnterCode => 'অথবা কোড লিখুন';
+
+  @override
+  String get pointAtQr => 'দলনেতার QR কোডের দিকে ক্যামেরা ধরুন';
+
+  @override
+  String get notOurQr => 'এটা HajjMate-এর QR কোড নয়';
+
+  @override
+  String get cameraUnavailable =>
+      'ক্যামেরা চালু করা যাচ্ছে না। ক্যামেরার অনুমতি দিন, অথবা ফিরে গিয়ে কোড লিখুন।';
+
+  @override
+  String get removeMember => 'সরিয়ে দিন';
+
+  @override
+  String removeTitle(String name) {
+    return '$name-কে সরাবেন?';
+  }
+
+  @override
+  String get removeBody => 'তিনি দলের কিছু আর দেখতে পাবেন না।';
+
+  @override
+  String get leaveGroup => 'দল ছাড়ুন';
+
+  @override
+  String get leaveTitle => 'এই দল ছাড়বেন?';
+
+  @override
+  String get leaveBody =>
+      'দলনেতা আর আপনাকে দেখতে পাবেন না। আবার যোগ দিতে কোড লাগবে।';
+
+  @override
+  String get joinConfirmTitle => 'এই দলে যোগ দেবেন?';
+
+  @override
+  String leaderNamed(String name) {
+    return 'দলনেতা: $name';
+  }
 }

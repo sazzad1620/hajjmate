@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:hajjmate/src/features/checklist/domain/entities/task.dart';
 
 class TaskModel {
@@ -15,6 +16,8 @@ class TaskModel {
         groupId: map['groupId'] as String,
         title: map['title'] as String,
         doneBy: {...(map['doneBy'] as List? ?? const []).cast<String>()},
+        createdAt: (map['createdAt'] as Timestamp?)?.toDate(),
+        updatedAt: (map['updatedAt'] as Timestamp?)?.toDate(),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/shared/theme/notification_icon.dart';
 import 'package:hajjmate/src/features/language/data/load_localizations.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:hajjmate/src/features/alerts/data/services/alert_task_handler.dart';
@@ -36,6 +37,7 @@ class ForegroundAlertMonitorService implements AlertMonitorService {
 
     final result = await FlutterForegroundTask.startService(
       serviceId: _serviceId,
+      notificationIcon: serviceNotificationIcon,
       serviceTypes: [ForegroundServiceTypes.dataSync],
       notificationTitle: l10n.watchingTitle,
       notificationText: l10n.watchingText,

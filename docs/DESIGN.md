@@ -70,8 +70,8 @@ The role decides the home. A signed-in user returns directly to their home (sess
 | | Zone form | Tap the map to set the centre, name, radius slider (minimum 100 m, default 150 m), save, delete | 1 |
 | Alerts | Alert list | All alerts, newest first, with icon, Hajji name, zone and time | 1 |
 | More | Profile | Name, role, sign out | 1 |
-| | Group | Join code, member count | 2 |
-| | Checklist | Create tasks, done / not done per Hajji | 2 |
+| | Group | Join code and QR, member list with remove; a Hajji can leave | 2 |
+| | Checklist | Create tasks, done / not done per Hajji; grouped by the day they were created | 2 |
 | | Language | English / Bangla | 2 |
 
 ### 3.2 Hajji: bottom bar `Home | Map | Tasks | Profile`
@@ -81,7 +81,8 @@ The role decides the home. A signed-in user returns directly to their home (sess
 | Home | Status | Big card: inside or outside a zone, "location sharing is on", last sent time | 1 |
 | | SOS | Large SOS button with a confirmation step | 2 |
 | Map | Own map | The Hajji's position and the group's zones | 1 |
-| Tasks | Checklist | Tasks to tick off | 2 |
+| Tasks | Checklist | Tasks to tick off, grouped by day; an edited task is marked | 2 |
+| | Join group | Scan the leader's QR code or type the join code, then confirm the group and leader name | 2 |
 | Profile | Profile | Name, join code entry (Demo 2), sign out | 1 |
 
 In Demo 1 the Hajji's bar has three tabs (no Tasks).

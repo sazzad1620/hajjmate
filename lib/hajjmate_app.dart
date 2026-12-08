@@ -23,14 +23,13 @@ class _HajjMateAppState extends State<HajjMateApp> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<LanguageBloc>()..add(const LanguageStarted()),
-      child: BlocBuilder<LanguageBloc, Locale?>(
+      child: BlocBuilder<LanguageBloc, Locale>(
         builder: (context, locale) => MaterialApp.router(
           debugShowCheckedModeBanner: false,
           title: AppConstants.appName,
           theme: AppTheme.light,
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
-          // English first: it is the fallback for other phone languages.
           supportedLocales: const [Locale('en'), Locale('bn')],
           routerConfig: _router,
         ),

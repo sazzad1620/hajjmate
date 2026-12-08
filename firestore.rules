@@ -45,6 +45,19 @@ service cloud.firestore {
         before.difference(after).hasOnly([request.auth.uid]);
     }
 
+    // The group counts a Hajji out in the same write that takes them out.
+    function countsOut() {
+      let groupId = resource.data.groupId;
+      return groupId != 'default' &&
+        resource.data.role == 'hajji' &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.groupId == 'default' &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['groupId', 'joinCode']) &&
+        getAfter(groupPath(groupId)).data.memberCount ==
+          get(groupPath(groupId)).data.memberCount - 1;
+    }
+
     match /users/{uid} {
       allow read: if signedIn() &&
         (request.auth.uid == uid || inGroup(resource.data.groupId));
@@ -54,7 +67,10 @@ service cloud.firestore {
       allow update: if signedIn() && request.auth.uid == uid &&
         request.resource.data.role == resource.data.role &&
         (!request.resource.data.diff(resource.data).affectedKeys()
-            .hasAny(['groupId', 'joinCode']) || entersGroup());
+            .hasAny(['groupId', 'joinCode']) || entersGroup() || countsOut());
+      // A leader may only remove a Hajji of their own group.
+      allow update: if isLeader() && inGroup(resource.data.groupId) &&
+        countsOut();
     }
 
     match /groups/{groupId} {
@@ -68,6 +84,15 @@ service cloud.firestore {
           .hasOnly(['memberCount']) &&
         request.resource.data.memberCount == resource.data.memberCount + 1 &&
         request.resource.data.memberCount <= 50;
+      // Counting out: a Hajji who is leaving, or the leader who removes one.
+      allow update: if signedIn() &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['memberCount']) &&
+        request.resource.data.memberCount == resource.data.memberCount - 1 &&
+        request.resource.data.memberCount >= 0 &&
+        (resource.data.leaderId == request.auth.uid ||
+          (me().groupId == groupId &&
+            getAfter(userPath()).data.groupId == 'default'));
     }
 
     match /joinCodes/{code} {

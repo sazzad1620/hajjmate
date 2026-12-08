@@ -119,6 +119,45 @@ class FirestoreGroupRepository implements GroupRepository {
   }
 
   @override
+  Future<Either<Failure, Unit>> removeMember({
+    required String userId,
+    required String groupId,
+  }) async {
+    try {
+      final groupDoc = _groups.doc(groupId);
+      await _firestore
+          .runTransaction((transaction) async {
+            final data = (await transaction.get(groupDoc)).data();
+            final count = (data?['memberCount'] as num?)?.toInt() ?? 0;
+            transaction
+              ..update(groupDoc, {'memberCount': count - 1})
+              ..update(_users.doc(userId), {
+                'groupId': AppConstants.defaultGroupId,
+                'joinCode': FieldValue.delete(),
+              });
+          })
+          .timeout(_timeout);
+      return const Right(unit);
+    } catch (e) {
+      return Left(_errorHandler.handle(e));
+    }
+  }
+
+  @override
+  Stream<Either<Failure, String>> watchGroupIdOf(String userId) async* {
+    try {
+      await for (final snapshot in _users.doc(userId).snapshots()) {
+        // The phone's saved copy may be old, so only the server counts.
+        if (snapshot.metadata.isFromCache) continue;
+        final groupId = snapshot.data()?['groupId'] as String?;
+        if (groupId != null) yield Right(groupId);
+      }
+    } catch (e) {
+      yield Left(_errorHandler.handle(e));
+    }
+  }
+
+  @override
   Stream<Either<Failure, List<GroupMember>>> watchMembers(
     String groupId,
   ) async* {

@@ -158,6 +158,8 @@ classDiagram
     class Task {
         +String title
         -Set~String~ doneBy
+        +DateTime createdAt
+        +DateTime updatedAt
         +isDoneBy(userId)
     }
 
@@ -227,10 +229,10 @@ Two Firebase products on the free Spark plan:
 | Collection | Document fields | Notes |
 |---|---|---|
 | `users/{uid}` | `name`, `phone`, `email`, `role` (`leader` or `hajji`), `groupId`, `createdAt` | Created on first sign-in, after the user picks a role |
-| `groups/{groupId}` | `name`, `joinCode`, `leaderId`, `createdAt` | Demo 1 uses a single `default` group; real groups in Demo 2 |
+| `groups/{groupId}` | `name`, `joinCode`, `leaderId`, `leaderName`, `createdAt` | Demo 1 uses a single `default` group; real groups in Demo 2 |
 | `joinCodes/{code}` | `groupId` | The code is the document id, so it is unique |
 | `zones/{zoneId}` | `groupId`, `name`, `latitude`, `longitude`, `radiusM`, `createdBy`, `createdAt` | Max 10 per group; radius at least 100 m (default 150 m) |
-| `tasks/{taskId}` (Demo 2) | `groupId`, `title`, `doneBy` (list of Hajji ids), `createdAt` | One list, so one listener gives every Hajji's status |
+| `tasks/{taskId}` (Demo 2) | `groupId`, `title`, `doneBy` (list of Hajji ids), `createdAt`, `updatedAt` (only after the title is edited) | One list, so one listener gives every Hajji's status |
 
 ### 5.2 Realtime Database
 
@@ -316,7 +318,9 @@ The current rules are in [`firestore.rules`](../firestore.rules) and [`database.
 - An alert must carry the writer's own `userId`.
 - Only the leader writes tasks; a Hajji may only add or remove their own id in `doneBy`.
 
-Known weak point: the `role` is still chosen by the user at sign up; preventing that needs a server.
+- A Hajji can leave, and the leader can remove one. The count drops in the same write, the live location and membership are deleted, and alerts are kept as history.
+
+Known weak points: a removed Hajji who still has the join code or QR can join again (changing the code is future work). The `role` is still chosen by the user at sign up; preventing that needs a server.
 
 ## 7. Location, geofencing and background work
 

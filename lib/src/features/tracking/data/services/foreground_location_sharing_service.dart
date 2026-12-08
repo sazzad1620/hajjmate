@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/shared/theme/notification_icon.dart';
 import 'package:hajjmate/src/features/language/data/load_localizations.dart';
 import 'dart:async';
 
@@ -57,6 +58,7 @@ class ForegroundLocationSharingService implements LocationSharingService {
 
     final result = await FlutterForegroundTask.startService(
       serviceId: _serviceId,
+      notificationIcon: serviceNotificationIcon,
       notificationTitle: l10n.sharingOnTitle,
       notificationText: l10n.starting,
       callback: locationServiceCallback,

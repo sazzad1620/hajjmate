@@ -7,6 +7,8 @@ class Group extends Equatable {
   final String name;
   final String joinCode;
   final String leaderId;
+  // Shown before joining; an outsider cannot read the leader's profile.
+  final String leaderName;
   // Hajjis only; the leader is not counted.
   final int memberCount;
 
@@ -16,6 +18,7 @@ class Group extends Equatable {
     required this.name,
     required this.joinCode,
     required this.leaderId,
+    this.leaderName = '',
     this.memberCount = 0,
   }) {
     if (name.trim().isEmpty) throw ArgumentError(AppMessage.groupNameRequired);
@@ -24,5 +27,12 @@ class Group extends Equatable {
   bool get isFull => memberCount >= AppConstants.maxGroupMembers;
 
   @override
-  List<Object?> get props => [id, name, joinCode, leaderId, memberCount];
+  List<Object?> get props => [
+    id,
+    name,
+    joinCode,
+    leaderId,
+    leaderName,
+    memberCount,
+  ];
 }

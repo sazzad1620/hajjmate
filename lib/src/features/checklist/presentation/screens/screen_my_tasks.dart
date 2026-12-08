@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/features/checklist/presentation/widgets/task_dates.dart';
 import 'package:hajjmate/src/shared/widgets/layouts/load_failure.dart';
 import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
@@ -81,7 +82,8 @@ class _Body extends StatelessWidget {
           separatorBuilder: (_, _) => const SizedBox(height: 8),
           itemBuilder: (context, index) {
             final task = state.tasks[index];
-            return Card(
+            final updatedAt = task.updatedAt;
+            final card = Card(
               margin: EdgeInsets.zero,
               child: CheckboxListTile(
                 controlAffinity: ListTileControlAffinity.leading,
@@ -93,10 +95,21 @@ class _Body extends StatelessWidget {
                   task.title,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
+                subtitle: updatedAt == null
+                    ? null
+                    : Text(context.l10n.edited(dayLabel(context, updatedAt))),
                 value: task.isDoneBy(state.userId),
                 onChanged: (_) =>
                     context.read<MyTasksBloc>().add(MyTaskToggled(task)),
               ),
+            );
+            return Column(
+              key: ValueKey(task.id),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (startsNewDay(state.tasks, index)) DayHeader(task: task),
+                card,
+              ],
             );
           },
         );

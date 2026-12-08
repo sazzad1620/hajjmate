@@ -30,7 +30,7 @@ class FirestoreTaskRepository implements TaskRepository {
       await for (final snapshot in snapshots) {
         // Sorted here, so the query needs no composite index.
         final docs = [...snapshot.docs]
-          ..sort((a, b) => _createdAt(a).compareTo(_createdAt(b)));
+          ..sort((a, b) => _createdAt(b).compareTo(_createdAt(a)));
         yield Right([
           for (final doc in docs)
             TaskModel.fromMap(id: doc.id, map: doc.data()).task,
@@ -54,8 +54,12 @@ class FirestoreTaskRepository implements TaskRepository {
   );
 
   @override
-  Future<Either<Failure, Unit>> updateTask(Task task) =>
-      _write(() => _tasks.doc(task.id).update({'title': task.title}));
+  Future<Either<Failure, Unit>> updateTask(Task task) => _write(
+    () => _tasks.doc(task.id).update({
+      'title': task.title,
+      'updatedAt': FieldValue.serverTimestamp(),
+    }),
+  );
 
   @override
   Future<Either<Failure, Unit>> deleteTask(String taskId) =>

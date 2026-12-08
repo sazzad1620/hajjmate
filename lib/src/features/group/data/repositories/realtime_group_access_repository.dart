@@ -49,6 +49,27 @@ class RealtimeGroupAccessRepository implements GroupAccessRepository {
     }
   }
 
+  @override
+  Future<Either<Failure, Unit>> revoke({
+    required String groupId,
+    required String userId,
+  }) async {
+    try {
+      // The location first: removing it needs the membership.
+      await _database
+          .ref('locations/$groupId/$userId')
+          .remove()
+          .timeout(_timeout);
+      await _database
+          .ref('members/$groupId/$userId')
+          .remove()
+          .timeout(_timeout);
+      return const Right(unit);
+    } catch (e) {
+      return Left(_errorHandler.handle(e));
+    }
+  }
+
   Future<void> _saveSecret(String groupId, String leaderId, String code) async {
     try {
       await _database

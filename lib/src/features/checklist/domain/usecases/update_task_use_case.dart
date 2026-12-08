@@ -14,6 +14,9 @@ class UpdateTaskUseCase implements UseCase<UpdateTaskParams, Unit> {
 
   @override
   Future<Either<Failure, Unit>> execute(UpdateTaskParams params) async {
+    // Saving without a change must not mark the task as edited.
+    if (params.title.trim() == params.task.title) return const Right(unit);
+
     final Task task;
     try {
       task = Task(
@@ -21,6 +24,7 @@ class UpdateTaskUseCase implements UseCase<UpdateTaskParams, Unit> {
         groupId: params.task.groupId,
         title: params.title.trim(),
         doneBy: params.task.doneBy,
+        createdAt: params.task.createdAt,
       );
     } on ArgumentError catch (e) {
       return Left(ValidationFailure(message: e.message as AppMessage));

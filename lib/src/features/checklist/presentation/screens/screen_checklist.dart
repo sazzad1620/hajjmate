@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/features/checklist/presentation/widgets/task_dates.dart';
 import 'package:hajjmate/src/features/checklist/presentation/bloc/task_list_event.dart';
 import 'package:hajjmate/src/shared/widgets/layouts/load_failure.dart';
 import 'package:hajjmate/src/l10n/app_message_text.dart';
@@ -66,10 +67,14 @@ class _Body extends StatelessWidget {
         return ListView.separated(
           itemCount: state.tasks.length,
           separatorBuilder: (_, _) => const SizedBox(height: 8),
-          itemBuilder: (_, index) => TaskTile(
+          itemBuilder: (_, index) => Column(
             key: ValueKey(state.tasks[index].id),
-            task: state.tasks[index],
-            members: state.members,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (startsNewDay(state.tasks, index))
+                DayHeader(task: state.tasks[index]),
+              TaskTile(task: state.tasks[index], members: state.members),
+            ],
           ),
         );
     }

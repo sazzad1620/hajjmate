@@ -1147,6 +1147,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You will need your email and password to sign in again.'**
   String get signOutBody;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited: {day}'**
+  String edited(String day);
+
+  /// No description provided for @scanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get scanQr;
+
+  /// No description provided for @scanToJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Hajjis can scan this to join'**
+  String get scanToJoin;
+
+  /// No description provided for @orEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'or enter the code'**
+  String get orEnterCode;
+
+  /// No description provided for @pointAtQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at your leader\'s QR code'**
+  String get pointAtQr;
+
+  /// No description provided for @notOurQr.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a HajjMate QR code'**
+  String get notOurQr;
+
+  /// No description provided for @cameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is not available. Allow camera access, or go back and type the code.'**
+  String get cameraUnavailable;
+
+  /// No description provided for @removeMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeMember;
+
+  /// No description provided for @removeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String removeTitle(String name);
+
+  /// No description provided for @removeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They will lose access to the group.'**
+  String get removeBody;
+
+  /// No description provided for @leaveGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave group'**
+  String get leaveGroup;
+
+  /// No description provided for @leaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this group?'**
+  String get leaveTitle;
+
+  /// No description provided for @leaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leader will no longer see you. You will need a code to join again.'**
+  String get leaveBody;
+
+  /// No description provided for @joinConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join this group?'**
+  String get joinConfirmTitle;
+
+  /// No description provided for @leaderNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Leader: {name}'**
+  String leaderNamed(String name);
 }
 
 class _AppLocalizationsDelegate

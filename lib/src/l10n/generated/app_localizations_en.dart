@@ -585,4 +585,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signOutBody =>
       'You will need your email and password to sign in again.';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String edited(String day) {
+    return 'Edited: $day';
+  }
+
+  @override
+  String get scanQr => 'Scan QR code';
+
+  @override
+  String get scanToJoin => 'Hajjis can scan this to join';
+
+  @override
+  String get orEnterCode => 'or enter the code';
+
+  @override
+  String get pointAtQr => 'Point the camera at your leader\'s QR code';
+
+  @override
+  String get notOurQr => 'This is not a HajjMate QR code';
+
+  @override
+  String get cameraUnavailable =>
+      'The camera is not available. Allow camera access, or go back and type the code.';
+
+  @override
+  String get removeMember => 'Remove';
+
+  @override
+  String removeTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get removeBody => 'They will lose access to the group.';
+
+  @override
+  String get leaveGroup => 'Leave group';
+
+  @override
+  String get leaveTitle => 'Leave this group?';
+
+  @override
+  String get leaveBody =>
+      'Your leader will no longer see you. You will need a code to join again.';
+
+  @override
+  String get joinConfirmTitle => 'Join this group?';
+
+  @override
+  String leaderNamed(String name) {
+    return 'Leader: $name';
+  }
 }

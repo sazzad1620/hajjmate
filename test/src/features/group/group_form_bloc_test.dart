@@ -1,10 +1,10 @@
+import 'package:hajjmate/src/features/group/domain/usecases/find_group_use_case.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hajjmate/src/core/errors/app_message.dart';
 import 'package:hajjmate/src/core/errors/failures.dart';
 import 'package:hajjmate/src/features/alerts/domain/usecases/stop_alert_monitoring_use_case.dart';
 import 'package:hajjmate/src/features/auth/domain/entities/hajji.dart';
-import 'package:hajjmate/src/features/group/domain/entities/join_group_params.dart';
 import 'package:hajjmate/src/features/group/domain/usecases/create_group_use_case.dart';
 import 'package:hajjmate/src/features/group/domain/usecases/join_group_use_case.dart';
 import 'package:hajjmate/src/features/group/presentation/bloc/group_form_bloc.dart';
@@ -17,6 +17,8 @@ import 'package:mocktail/mocktail.dart';
 class MockCreate extends Mock implements CreateGroupUseCase {}
 
 class MockJoin extends Mock implements JoinGroupUseCase {}
+
+class MockFind extends Mock implements FindGroupUseCase {}
 
 class MockStopSharing extends Mock implements StopLocationSharingUseCase {}
 
@@ -33,17 +35,16 @@ void main() {
       email: 'rahim@example.com',
       groupId: 'default',
     );
-    final join = MockJoin();
+    final find = MockFind();
     final stopSharing = MockStopSharing();
-    when(
-      () => join.execute(const JoinGroupParams(code: 'ABC234', user: hajji)),
-    ).thenAnswer(
+    when(() => find.execute('ABC234')).thenAnswer(
       (_) async =>
           const Left(ValidationFailure(message: AppMessage.noGroupWithCode)),
     );
     final bloc = GroupFormBloc(
       MockCreate(),
-      join,
+      MockJoin(),
+      find,
       stopSharing,
       MockStopMonitoring(),
       MockClearGeofences(),

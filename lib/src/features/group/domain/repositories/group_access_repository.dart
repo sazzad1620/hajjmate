@@ -15,4 +15,10 @@ abstract class GroupAccessRepository {
     required String joinCode,
     required bool isLeader,
   });
+
+  // Removes the member's access and their live location.
+  Future<Either<Failure, Unit>> revoke({
+    required String groupId,
+    required String userId,
+  });
 }

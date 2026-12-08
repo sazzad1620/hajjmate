@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification icon: Android shows only its shape, in one colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.215"
+        android:scaleY="0.215"
+        android:translateX="-9.500"
+        android:translateY="-7.350">
+        <path android:fillColor="#FFFFFF" android:pathData="M100,142C100,142 62,103 62,76C62,55 79,38 100,38C121,38 138,55 138,76C138,103 100,142 100,142z M81.00,58.00 L119.00,58.00 L119.00,96.00 L81.00,96.00z M81.00,68.00 L119.00,68.00 L119.00,76.00 L81.00,76.00z" android:fillType="evenOdd" />
+    </group>
+</vector>

@@ -4,7 +4,7 @@ import 'package:hajjmate/src/core/errors/failures.dart';
 import 'package:hajjmate/src/features/checklist/domain/entities/task.dart';
 
 abstract class TaskRepository {
-  // Every task of the group, oldest first, emitted again on each change.
+  // Every task of the group, newest first, emitted again on each change.
   Stream<Either<Failure, List<Task>>> watchTasks(String groupId);
 
   // The storage gives the new task its id, so [Task.id] is ignored.

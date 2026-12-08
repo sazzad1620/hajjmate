@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/shared/theme/app_colors.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:hajjmate/src/features/alerts/domain/services/notifier.dart';
 
@@ -13,7 +14,7 @@ class LocalNotifier implements Notifier {
     // A background isolate starts without the plugin set up.
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('@drawable/ic_stat_hajjmate'),
       ),
     );
     await _plugin.show(
@@ -26,6 +27,7 @@ class LocalNotifier implements Notifier {
           _channelName,
           importance: Importance.high,
           priority: Priority.high,
+          color: AppColors.primary,
         ),
       ),
     );

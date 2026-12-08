@@ -107,7 +107,7 @@
   Localization for all screens, language switch.
   *Done when:* every screen is readable in both languages.
 
-- [ ] **18. Tests and polish** `core`
+- [x] **18. Tests and polish** `core`
   Fill missing tests, large buttons and simple screens for senior users, error and empty states.
   *Done when:* `flutter test` and `flutter analyze` are clean.
 
@@ -118,6 +118,8 @@
 ## Backlog (not scheduled, can be picked up inside any task)
 
 - **Google Sign-In** `auth`: sign in with Google, and ask "Leader or Hajji?" the first time a Google user signs in (there is no sign-up step for Google). Left out of the first pass because email and password already cover story 1.
+
+- **Change the join code** `group`: give the group a new code after removing a member, so the removed Hajji cannot join again with the old code or QR.
 
 ## Added during work
 
@@ -132,3 +134,19 @@ Tasks that appear while building are added here (with the reason), instead of be
   The Leader's More tab and the Hajji's Profile tab show the signed in user's name and role.
   *Why added:* while testing with two phones it was not clear which account each one was using.
   *Done when:* both tabs show the correct name and role.
+
+- [ ] **Tasks grouped by date** `checklist`
+  Both task lists are grouped by the day a task was created (Today, Yesterday, date), newest first. Editing a task does not move it; it is marked "Edited".
+  *Why added:* without a date a Hajji cannot tell new tasks from old ones.
+  *Done when:* both screens show the day headers, and an edited task stays in its day with the mark.
+
+- [ ] **Join by QR code** `group`
+  The leader's group screen shows the join code as a QR; a Hajji can scan it instead of typing.
+  *Why added:* typing a six letter code is hard for senior users.
+  *Done when:* a Hajji joins by scanning on a real phone, and typing the code still works.
+
+- [ ] **Leave group and remove member** `group`
+  A Hajji can leave; the leader can remove a Hajji. Past alerts are kept.
+  *Why added:* a wrong or unwanted member could otherwise never be taken out.
+  *Done when:* both work with the published rules, and the removed phone stops sharing and returns to the join screen.
+

@@ -10,7 +10,7 @@
       "$groupId": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
-          ".write": "auth != null && auth.uid === $uid && newData.child('code').isString() && newData.child('code').val() === root.child('groupSecrets/' + $groupId + '/code').val()"
+          ".write": "auth != null && ((auth.uid === $uid && (!newData.exists() || newData.child('code').val() === root.child('groupSecrets/' + $groupId + '/code').val())) || (!newData.exists() && root.child('groupSecrets/' + $groupId + '/leaderId').val() === auth.uid))"
         }
       }
     },
@@ -18,7 +18,7 @@
       "$groupId": {
         ".read": "auth != null && root.child('members/' + $groupId + '/' + auth.uid).exists()",
         "$uid": {
-          ".write": "auth != null && auth.uid === $uid && root.child('members/' + $groupId + '/' + auth.uid).exists()"
+          ".write": "auth != null && ((auth.uid === $uid && root.child('members/' + $groupId + '/' + auth.uid).exists()) || (!newData.exists() && (auth.uid === $uid || root.child('groupSecrets/' + $groupId + '/leaderId').val() === auth.uid)))"
         }
       }
     },

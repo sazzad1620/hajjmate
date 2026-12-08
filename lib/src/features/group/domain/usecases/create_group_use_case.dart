@@ -38,6 +38,7 @@ class CreateGroupUseCase implements UseCase<CreateGroupParams, Unit> {
           name: params.name.trim(),
           joinCode: _joinCode.generate(),
           leaderId: params.user.id,
+          leaderName: params.user.name,
         );
       } on ArgumentError catch (e) {
         return Left(ValidationFailure(message: e.message as AppMessage));

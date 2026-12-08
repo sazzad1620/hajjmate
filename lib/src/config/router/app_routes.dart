@@ -8,6 +8,7 @@ class AppRoutes {
   static const String signUp = '/sign-up';
   static const String forgotPassword = '/forgot-password';
   static const String group = '/group';
+  static const String qrScanner = '/group/scan';
 
   static const String leaderMap = '/leader/map';
   static const String leaderZones = '/leader/zones';

@@ -1,3 +1,9 @@
+import 'package:hajjmate/src/features/group/domain/usecases/find_group_use_case.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/membership_bloc.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/member_action_bloc.dart';
+import 'package:hajjmate/src/features/group/domain/usecases/watch_membership_use_case.dart';
+import 'package:hajjmate/src/features/group/domain/usecases/remove_member_use_case.dart';
+import 'package:hajjmate/src/features/group/domain/usecases/leave_group_use_case.dart';
 import 'package:hajjmate/src/features/language/data/repositories/shared_preferences_language_repository.dart';
 import 'package:hajjmate/src/features/language/domain/repositories/language_repository.dart';
 import 'package:hajjmate/src/features/language/presentation/bloc/language_bloc.dart';
@@ -252,14 +258,30 @@ void _registerGroup() {
       () => CreateGroupUseCase(getIt(), getIt()),
     )
     ..registerLazySingleton<JoinGroupUseCase>(() => JoinGroupUseCase(getIt()))
+    ..registerLazySingleton<FindGroupUseCase>(() => FindGroupUseCase(getIt()))
     ..registerLazySingleton<GetGroupUseCase>(() => GetGroupUseCase(getIt()))
     ..registerLazySingleton<WatchGroupMembersUseCase>(
       () => WatchGroupMembersUseCase(getIt()),
     )
     ..registerFactory<ProfileBloc>(() => ProfileBloc(getIt()))
+    ..registerLazySingleton<LeaveGroupUseCase>(
+      () => LeaveGroupUseCase(getIt(), getIt()),
+    )
+    ..registerLazySingleton<RemoveMemberUseCase>(
+      () => RemoveMemberUseCase(getIt(), getIt()),
+    )
+    ..registerLazySingleton<WatchMembershipUseCase>(
+      () => WatchMembershipUseCase(getIt()),
+    )
+    ..registerFactory<MemberActionBloc>(
+      () => MemberActionBloc(getIt(), getIt()),
+    )
+    ..registerFactory<MembershipBloc>(
+      () => MembershipBloc(getIt(), getIt(), getIt(), getIt()),
+    )
     ..registerFactory<GroupBloc>(() => GroupBloc(getIt(), getIt(), getIt()))
     ..registerFactory<GroupFormBloc>(
-      () => GroupFormBloc(getIt(), getIt(), getIt(), getIt(), getIt()),
+      () => GroupFormBloc(getIt(), getIt(), getIt(), getIt(), getIt(), getIt()),
     );
 }
 

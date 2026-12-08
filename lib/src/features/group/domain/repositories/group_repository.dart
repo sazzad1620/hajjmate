@@ -20,4 +20,13 @@ abstract class GroupRepository {
   });
 
   Stream<Either<Failure, List<GroupMember>>> watchMembers(String groupId);
+
+  // Takes a Hajji out of the group and counts them out.
+  Future<Either<Failure, Unit>> removeMember({
+    required String userId,
+    required String groupId,
+  });
+
+  // The user's group id as the server has it, emitted again when it changes.
+  Stream<Either<Failure, String>> watchGroupIdOf(String userId);
 }

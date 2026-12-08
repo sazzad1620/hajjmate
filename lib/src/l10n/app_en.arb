@@ -355,5 +355,43 @@
   "watchingText": "You will be told when a Hajji enters or leaves a zone.",
   "retry": "Try again",
   "signOutTitle": "Sign out?",
-  "signOutBody": "You will need your email and password to sign in again."
+  "signOutBody": "You will need your email and password to sign in again.",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "edited": "Edited: {day}",
+  "@edited": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "scanQr": "Scan QR code",
+  "scanToJoin": "Hajjis can scan this to join",
+  "orEnterCode": "or enter the code",
+  "pointAtQr": "Point the camera at your leader's QR code",
+  "notOurQr": "This is not a HajjMate QR code",
+  "cameraUnavailable": "The camera is not available. Allow camera access, or go back and type the code.",
+  "removeMember": "Remove",
+  "removeTitle": "Remove {name}?",
+  "removeBody": "They will lose access to the group.",
+  "leaveGroup": "Leave group",
+  "leaveTitle": "Leave this group?",
+  "leaveBody": "Your leader will no longer see you. You will need a code to join again.",
+  "@removeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinConfirmTitle": "Join this group?",
+  "leaderNamed": "Leader: {name}",
+  "@leaderNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

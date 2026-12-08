@@ -31,8 +31,8 @@ class LanguageSwitch extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               // Each language is written in itself, so it can always be found.
               children: [
-                _Option(code: 'bn', label: 'বাংলা'),
                 _Option(code: 'en', label: 'English'),
+                _Option(code: 'bn', label: 'বাংলা'),
               ],
             ),
           ),

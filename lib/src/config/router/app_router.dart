@@ -1,3 +1,7 @@
+import 'package:hajjmate/src/features/group/presentation/bloc/membership_event.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/membership_bloc.dart';
+import 'package:hajjmate/src/features/group/presentation/bloc/member_action_bloc.dart';
+import 'package:hajjmate/src/features/group/presentation/screens/screen_qr_scanner.dart';
 import 'package:hajjmate/src/features/alerts/domain/entities/alert.dart';
 import 'package:hajjmate/src/features/sos/presentation/screens/screen_sos_location.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -94,6 +98,7 @@ GoRouter createAppRouter() {
               create: (_) => getIt<GroupBloc>()..add(const GroupStarted()),
             ),
             BlocProvider(create: (_) => getIt<GroupFormBloc>()),
+            BlocProvider(create: (_) => getIt<MemberActionBloc>()),
           ],
           child: const ScreenGroup(),
         ),
@@ -123,6 +128,10 @@ GoRouter createAppRouter() {
         path: AppRoutes.sosLocation,
         builder: (context, state) =>
             ScreenSosLocation(alert: state.extra! as Alert),
+      ),
+      GoRoute(
+        path: AppRoutes.qrScanner,
+        builder: (context, state) => const ScreenQrScanner(),
       ),
       GoRoute(
         path: AppRoutes.zoneForm,
@@ -209,12 +218,26 @@ GoRouter createAppRouter() {
         ],
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) => BlocProvider(
-          create: (_) =>
-              getIt<GeofenceSyncBloc>()..add(const GeofenceSyncStarted()),
-          child: ScreenMainShell(
-            navigationShell: navigationShell,
-            destinations: ShellDestination.hajji,
+        builder: (context, state, navigationShell) => MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) =>
+                  getIt<GeofenceSyncBloc>()..add(const GeofenceSyncStarted()),
+            ),
+            BlocProvider(
+              // Only listened to, so it must not wait to be asked for.
+              lazy: false,
+              create: (_) =>
+                  getIt<MembershipBloc>()..add(const MembershipWatchStarted()),
+            ),
+          ],
+          child: BlocListener<MembershipBloc, bool>(
+            // Going through the splash screen reloads everything.
+            listener: (context, left) => context.go(AppRoutes.splash),
+            child: ScreenMainShell(
+              navigationShell: navigationShell,
+              destinations: ShellDestination.hajji,
+            ),
           ),
         ),
         branches: [

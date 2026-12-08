@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foreground of the adaptive launcher icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.54"
+        android:scaleY="0.54"
+        android:translateX="0.000"
+        android:translateY="5.400">
+        <path android:fillColor="#FAF6EC" android:pathData="M100,142C100,142 62,103 62,76C62,55 79,38 100,38C121,38 138,55 138,76C138,103 100,142 100,142z" />
+        <path android:fillColor="#1F2A26" android:pathData="M81.00,60.00 L119.00,60.00 L119.00,96.00 L81.00,96.00z" />
+        <path android:fillColor="#C9A24B" android:pathData="M81.00,68.00 L119.00,68.00 L119.00,74.00 L81.00,74.00z" />
+    </group>
+</vector>

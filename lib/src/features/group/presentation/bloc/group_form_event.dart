@@ -18,3 +18,13 @@ class GroupFormSubmitted extends GroupFormEvent {
   @override
   List<Object?> get props => [user, input];
 }
+
+class GroupJoinConfirmed extends GroupFormEvent {
+  final User user;
+  final String code;
+
+  const GroupJoinConfirmed({required this.user, required this.code});
+
+  @override
+  List<Object?> get props => [user, code];
+}

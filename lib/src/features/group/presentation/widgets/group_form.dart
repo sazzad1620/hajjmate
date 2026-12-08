@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/features/group/domain/entities/group.dart';
 import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -42,6 +43,50 @@ class _GroupFormState extends State<GroupForm> {
     );
   }
 
+  Future<void> _scan() async {
+    final bloc = context.read<GroupFormBloc>();
+    final code = await context.push<String>(AppRoutes.qrScanner);
+    if (code == null || !mounted) return;
+    _input.text = code;
+    bloc.add(GroupFormSubmitted(user: widget.user, input: code));
+  }
+
+  Future<void> _confirmJoin(Group group) async {
+    final bloc = context.read<GroupFormBloc>();
+    final textTheme = Theme.of(context).textTheme;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(context.l10n.joinConfirmTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(group.name, style: textTheme.headlineSmall),
+            if (group.leaderName.isNotEmpty)
+              Text(
+                context.l10n.leaderNamed(group.leaderName),
+                style: textTheme.bodyLarge,
+              ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(context.l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(context.l10n.joinGroup),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      bloc.add(GroupJoinConfirmed(user: widget.user, code: group.joinCode));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<GroupFormBloc, GroupFormState>(
@@ -49,6 +94,9 @@ class _GroupFormState extends State<GroupForm> {
         // Going through the splash screen reloads everything for the new group.
         if (state.status == GroupFormStatus.success) {
           context.go(AppRoutes.splash);
+        }
+        if (state.status == GroupFormStatus.confirming) {
+          _confirmJoin(state.group!);
         }
         if (state.status == GroupFormStatus.failure) {
           showAppToast(
@@ -70,6 +118,17 @@ class _GroupFormState extends State<GroupForm> {
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               const SizedBox(height: 24),
+              if (!_isLeader) ...[
+                BaseButton(
+                  label: context.l10n.scanQr,
+                  onPressed: state.status == GroupFormStatus.submitting
+                      ? null
+                      : _scan,
+                ),
+                const SizedBox(height: 16),
+                Text(context.l10n.orEnterCode, textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+              ],
               BaseInput(
                 label: _isLeader
                     ? context.l10n.groupName

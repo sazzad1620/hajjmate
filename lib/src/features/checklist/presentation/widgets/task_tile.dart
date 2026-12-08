@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/features/checklist/presentation/widgets/task_dates.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -23,7 +24,13 @@ class TaskTile extends StatelessWidget {
       child: ExpansionTile(
         shape: const Border(),
         title: Text(task.title),
-        subtitle: Text(context.l10n.membersDone(done, members.length)),
+        subtitle: Text(
+          [
+            context.l10n.membersDone(done, members.length),
+            if (task.updatedAt != null)
+              context.l10n.edited(dayLabel(context, task.updatedAt!)),
+          ].join('\n'),
+        ),
         children: [
           if (members.isEmpty)
             ListTile(title: Text(context.l10n.noHajjiJoined)),

@@ -73,4 +73,14 @@ void main() {
     expect(saved.title, 'Passport');
     expect(saved.isDoneBy('u1'), isTrue);
   });
+
+  test('saving the same title does not mark the task as edited', () async {
+    final task = Task(id: 't1', groupId: 'g1', title: 'Passport');
+
+    await UpdateTaskUseCase(
+      repository,
+    ).execute(UpdateTaskParams(task: task, title: ' Passport '));
+
+    verifyNever(() => repository.updateTask(any()));
+  });
 }
