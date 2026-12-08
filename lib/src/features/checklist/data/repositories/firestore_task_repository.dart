@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 // dartz has its own Task.
 import 'package:dartz/dartz.dart' hide Task;
@@ -10,6 +12,8 @@ import 'package:hajjmate/src/features/checklist/domain/repositories/task_reposit
 class FirestoreTaskRepository implements TaskRepository {
   // Offline, a Firestore write never completes, so give up after a while.
   static const Duration _timeout = Duration(seconds: 10);
+
+  static const Duration _offlineWait = Duration(seconds: 3);
 
   final FirebaseFirestore _firestore;
   final ErrorHandler _errorHandler;
@@ -56,6 +60,31 @@ class FirestoreTaskRepository implements TaskRepository {
   @override
   Future<Either<Failure, Unit>> deleteTask(String taskId) =>
       _write(() => _tasks.doc(taskId).delete());
+
+  @override
+  Future<Either<Failure, Unit>> setDone({
+    required String taskId,
+    required String userId,
+    required bool isDone,
+  }) async {
+    try {
+      await _tasks
+          .doc(taskId)
+          .update({
+            // Changes only this user's id, so Hajjis cannot undo each other.
+            'doneBy': isDone
+                ? FieldValue.arrayUnion([userId])
+                : FieldValue.arrayRemove([userId]),
+          })
+          .timeout(_offlineWait);
+      return const Right(unit);
+    } on TimeoutException {
+      // Offline: Firestore has saved it on the phone and will send it later.
+      return const Right(unit);
+    } catch (e) {
+      return Left(_errorHandler.handle(e));
+    }
+  }
 
   Future<Either<Failure, Unit>> _write(Future<void> Function() action) async {
     try {

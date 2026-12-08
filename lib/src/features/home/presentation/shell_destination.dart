@@ -46,6 +46,11 @@ class ShellDestination {
       selectedIcon: Icons.map_rounded,
     ),
     ShellDestination(
+      label: 'Tasks',
+      icon: Icons.checklist_outlined,
+      selectedIcon: Icons.checklist_rounded,
+    ),
+    ShellDestination(
       label: 'Profile',
       icon: Icons.person_outline_rounded,
       selectedIcon: Icons.person_rounded,

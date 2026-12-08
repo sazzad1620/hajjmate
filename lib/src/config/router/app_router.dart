@@ -14,6 +14,9 @@ import 'package:hajjmate/src/features/auth/presentation/screens/screen_forgot_pa
 import 'package:hajjmate/src/features/auth/presentation/screens/screen_login.dart';
 import 'package:hajjmate/src/features/auth/presentation/screens/screen_sign_up.dart';
 import 'package:hajjmate/src/features/checklist/domain/entities/task.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/my_tasks_bloc.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/my_tasks_event.dart';
+import 'package:hajjmate/src/features/checklist/presentation/screens/screen_my_tasks.dart';
 import 'package:hajjmate/src/features/checklist/presentation/bloc/task_form_bloc.dart';
 import 'package:hajjmate/src/features/checklist/presentation/bloc/task_list_bloc.dart';
 import 'package:hajjmate/src/features/checklist/presentation/bloc/task_list_event.dart';
@@ -238,6 +241,18 @@ GoRouter createAppRouter() {
                     ),
                   ],
                   child: const ScreenHajjiMap(),
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.hajjiTasks,
+                builder: (context, state) => BlocProvider(
+                  create: (_) =>
+                      getIt<MyTasksBloc>()..add(const MyTasksStarted()),
+                  child: const ScreenMyTasks(),
                 ),
               ),
             ],

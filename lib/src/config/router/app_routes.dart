@@ -21,6 +21,7 @@ class AppRoutes {
 
   static const String hajjiHome = '/hajji/home';
   static const String hajjiMap = '/hajji/map';
+  static const String hajjiTasks = '/hajji/tasks';
   static const String hajjiProfile = '/hajji/profile';
 
   static String homeFor(Role role) {

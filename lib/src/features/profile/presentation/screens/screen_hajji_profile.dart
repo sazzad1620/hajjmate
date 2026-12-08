@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hajjmate/src/features/profile/presentation/widgets/profile_header.dart';
 import 'package:hajjmate/src/features/auth/presentation/widgets/sign_out_button.dart';
 import 'package:hajjmate/src/features/group/presentation/widgets/group_button.dart';
 
@@ -15,11 +16,7 @@ class ScreenHajjiProfile extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                'Profile',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
+              const ProfileHeader(),
               const SizedBox(height: 32),
               const GroupButton(),
               const SizedBox(height: 12),

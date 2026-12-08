@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/my_tasks_bloc.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/my_tasks_event.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/my_tasks_state.dart';
+import 'package:hajjmate/src/features/group/presentation/widgets/no_group_card.dart';
+import 'package:hajjmate/src/shared/widgets/toast/app_toast.dart';
+
+class ScreenMyTasks extends StatelessWidget {
+  const ScreenMyTasks({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+          child: BlocConsumer<MyTasksBloc, MyTasksState>(
+            listenWhen: (before, after) =>
+                after.message != null && after.status == MyTasksStatus.ready,
+            listener: (context, state) => showAppToast(context, state.message!),
+            builder: (context, state) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('Tasks', style: textTheme.headlineMedium),
+                  const SizedBox(height: 4),
+                  if (state.tasks.isNotEmpty)
+                    Text(
+                      '${state.doneCount} of ${state.tasks.length} done',
+                      style: textTheme.titleMedium,
+                    ),
+                  const SizedBox(height: 16),
+                  Expanded(child: _Body(state: state)),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Body extends StatelessWidget {
+  final MyTasksState state;
+
+  const _Body({required this.state});
+
+  @override
+  Widget build(BuildContext context) {
+    switch (state.status) {
+      case MyTasksStatus.loading:
+        return const Center(child: CircularProgressIndicator());
+      case MyTasksStatus.failure:
+        return Center(child: Text(state.message ?? 'Could not load tasks.'));
+      case MyTasksStatus.noGroup:
+        return const Align(
+          alignment: Alignment.topCenter,
+          child: NoGroupCard(),
+        );
+      case MyTasksStatus.ready:
+        if (state.tasks.isEmpty) {
+          return const Center(child: Text('No tasks yet'));
+        }
+        return ListView.separated(
+          // Lets the last task scroll above the floating bottom bar.
+          padding: const EdgeInsets.only(bottom: 96),
+          itemCount: state.tasks.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 8),
+          itemBuilder: (context, index) {
+            final task = state.tasks[index];
+            return Card(
+              margin: EdgeInsets.zero,
+              child: CheckboxListTile(
+                controlAffinity: ListTileControlAffinity.leading,
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                title: Text(
+                  task.title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                value: task.isDoneBy(state.userId),
+                onChanged: (_) =>
+                    context.read<MyTasksBloc>().add(MyTaskToggled(task)),
+              ),
+            );
+          },
+        );
+    }
+  }
+}

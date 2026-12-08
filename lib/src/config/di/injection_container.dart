@@ -1,3 +1,6 @@
+import 'package:hajjmate/src/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:hajjmate/src/features/checklist/domain/usecases/set_task_done_use_case.dart';
+import 'package:hajjmate/src/features/checklist/presentation/bloc/my_tasks_bloc.dart';
 import 'package:hajjmate/src/features/checklist/data/repositories/firestore_task_repository.dart';
 import 'package:hajjmate/src/features/checklist/domain/repositories/task_repository.dart';
 import 'package:hajjmate/src/features/checklist/domain/entities/task.dart';
@@ -243,6 +246,7 @@ void _registerGroup() {
     ..registerLazySingleton<WatchGroupMembersUseCase>(
       () => WatchGroupMembersUseCase(getIt()),
     )
+    ..registerFactory<ProfileBloc>(() => ProfileBloc(getIt()))
     ..registerFactory<GroupBloc>(() => GroupBloc(getIt(), getIt(), getIt()))
     ..registerFactory<GroupFormBloc>(
       () => GroupFormBloc(getIt(), getIt(), getIt(), getIt(), getIt()),
@@ -262,6 +266,10 @@ void _registerChecklist() {
     ..registerLazySingleton<CreateTaskUseCase>(() => CreateTaskUseCase(getIt()))
     ..registerLazySingleton<UpdateTaskUseCase>(() => UpdateTaskUseCase(getIt()))
     ..registerLazySingleton<DeleteTaskUseCase>(() => DeleteTaskUseCase(getIt()))
+    ..registerLazySingleton<SetTaskDoneUseCase>(
+      () => SetTaskDoneUseCase(getIt()),
+    )
+    ..registerFactory<MyTasksBloc>(() => MyTasksBloc(getIt(), getIt(), getIt()))
     ..registerFactory<TaskListBloc>(
       () => TaskListBloc(getIt(), getIt(), getIt()),
     )

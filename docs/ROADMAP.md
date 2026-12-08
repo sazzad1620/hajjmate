@@ -91,7 +91,7 @@
   Rules filter by `groupId`, alert rule checks `userId == auth.uid` and membership (TRD §6.3).
   *Done when:* a user from group A cannot read or write group B's data.
 
-- [ ] **14. Checklist: leader** `checklist`
+- [x] **14. Checklist: leader** `checklist`
   Create tasks, see done / not done per Hajji.
   *Done when:* story 7 passes.
 
@@ -127,3 +127,8 @@ Tasks that appear while building are added here (with the reason), instead of be
   Replace the two temporary home screens with the real navigation from DESIGN §3: a bottom bar for the Leader (`Map | Zones | Alerts | More`) and for the Hajji (`Home | Map | Profile`; `Tasks` comes in Demo 2). Each tab is an empty screen with a title for now, and Sign out moves into More (Leader) and Profile (Hajji).
   *Why added:* the first plan had no task for the app's navigation structure, so the first real screens would have been bolted onto temporary pages. Doing it once, now, gives every later task its place.
   *Done when:* both roles open to their bottom bar, every tab opens, and Sign out works from More or Profile.
+
+- [ ] **Name and role on the last tab** `profile` (done together with task 15)
+  The Leader's More tab and the Hajji's Profile tab show the signed in user's name and role.
+  *Why added:* while testing with two phones it was not clear which account each one was using.
+  *Done when:* both tabs show the correct name and role.

@@ -14,4 +14,11 @@ abstract class TaskRepository {
   Future<Either<Failure, Unit>> updateTask(Task task);
 
   Future<Either<Failure, Unit>> deleteTask(String taskId);
+
+  // Succeeds offline too; the change is sent when the connection returns.
+  Future<Either<Failure, Unit>> setDone({
+    required String taskId,
+    required String userId,
+    required bool isDone,
+  });
 }
