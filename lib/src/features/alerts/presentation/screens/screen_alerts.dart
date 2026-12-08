@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/features/alerts/presentation/bloc/alert_list_event.dart';
+import 'package:hajjmate/src/shared/widgets/layouts/load_failure.dart';
 import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/alert_summary.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
@@ -48,11 +50,12 @@ class _Body extends StatelessWidget {
           case AlertListStatus.loading:
             return const Center(child: CircularProgressIndicator());
           case AlertListStatus.failure:
-            return Center(
-              child: Text(
-                state.message?.text(context.l10n) ??
-                    context.l10n.alertsLoadFailed,
-              ),
+            return LoadFailure(
+              message:
+                  state.message?.text(context.l10n) ??
+                  context.l10n.alertsLoadFailed,
+              onRetry: () =>
+                  context.read<AlertListBloc>().add(const AlertListStarted()),
             );
           case AlertListStatus.ready:
             if (state.alerts.isEmpty) {

@@ -103,7 +103,7 @@
   SOS button with confirmation, alert with the Hajji's location to the leader.
   *Done when:* story 9 passes.
 
-- [ ] **17. Bangla and English** `i18n`
+- [x] **17. Bangla and English** `i18n`
   Localization for all screens, language switch.
   *Done when:* every screen is readable in both languages.
 

@@ -574,4 +574,13 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get watchingText =>
       'কোনো হাজী জোনে ঢুকলে বা বের হলে আপনাকে জানানো হবে।';
+
+  @override
+  String get retry => 'আবার চেষ্টা করুন';
+
+  @override
+  String get signOutTitle => 'সাইন আউট করবেন?';
+
+  @override
+  String get signOutBody => 'আবার ঢুকতে ইমেইল আর পাসওয়ার্ড লাগবে।';
 }

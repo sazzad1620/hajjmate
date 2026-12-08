@@ -1,3 +1,4 @@
+import 'package:hajjmate/src/shared/widgets/layouts/load_failure.dart';
 import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -58,10 +59,11 @@ class _Body extends StatelessWidget {
       case MyTasksStatus.loading:
         return const Center(child: CircularProgressIndicator());
       case MyTasksStatus.failure:
-        return Center(
-          child: Text(
-            state.message?.text(context.l10n) ?? context.l10n.tasksLoadFailed,
-          ),
+        return LoadFailure(
+          message:
+              state.message?.text(context.l10n) ?? context.l10n.tasksLoadFailed,
+          onRetry: () =>
+              context.read<MyTasksBloc>().add(const MyTasksStarted()),
         );
       case MyTasksStatus.noGroup:
         return const Align(

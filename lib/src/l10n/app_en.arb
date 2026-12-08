@@ -352,5 +352,8 @@
     }
   },
   "watchingTitle": "Watching group alerts",
-  "watchingText": "You will be told when a Hajji enters or leaves a zone."
+  "watchingText": "You will be told when a Hajji enters or leaves a zone.",
+  "retry": "Try again",
+  "signOutTitle": "Sign out?",
+  "signOutBody": "You will need your email and password to sign in again."
 }

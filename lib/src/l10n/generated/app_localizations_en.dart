@@ -575,4 +575,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get watchingText =>
       'You will be told when a Hajji enters or leaves a zone.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutBody =>
+      'You will need your email and password to sign in again.';
 }

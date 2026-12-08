@@ -29,12 +29,33 @@ class SignOutButton extends StatelessWidget {
           return BaseButton(
             label: context.l10n.signOut,
             isPrimary: false,
-            onPressed: () =>
-                context.read<SignOutBloc>().add(const SignOutRequested()),
+            onPressed: () => _confirm(context),
             isLoading: state is SignOutSubmitting,
           );
         },
       ),
     );
+  }
+
+  Future<void> _confirm(BuildContext context) async {
+    final bloc = context.read<SignOutBloc>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(context.l10n.signOutTitle),
+        content: Text(context.l10n.signOutBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(context.l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(context.l10n.signOut),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) bloc.add(const SignOutRequested());
   }
 }

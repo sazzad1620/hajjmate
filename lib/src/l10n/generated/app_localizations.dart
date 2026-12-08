@@ -1129,6 +1129,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You will be told when a Hajji enters or leaves a zone.'**
   String get watchingText;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need your email and password to sign in again.'**
+  String get signOutBody;
 }
 
 class _AppLocalizationsDelegate

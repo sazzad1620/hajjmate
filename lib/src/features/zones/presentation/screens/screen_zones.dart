@@ -1,3 +1,5 @@
+import 'package:hajjmate/src/features/zones/presentation/bloc/zone_list_event.dart';
+import 'package:hajjmate/src/shared/widgets/layouts/load_failure.dart';
 import 'package:hajjmate/src/l10n/app_message_text.dart';
 import 'package:hajjmate/src/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -64,10 +66,11 @@ class _Body extends StatelessWidget {
       case ZoneListStatus.loading:
         return const Center(child: CircularProgressIndicator());
       case ZoneListStatus.failure:
-        return Center(
-          child: Text(
-            state.message?.text(context.l10n) ?? context.l10n.zonesLoadFailed,
-          ),
+        return LoadFailure(
+          message:
+              state.message?.text(context.l10n) ?? context.l10n.zonesLoadFailed,
+          onRetry: () =>
+              context.read<ZoneListBloc>().add(const ZoneListStarted()),
         );
       case ZoneListStatus.ready:
         if (state.zones.isEmpty) {
