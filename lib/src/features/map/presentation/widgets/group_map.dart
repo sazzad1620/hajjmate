@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
 import 'package:hajjmate/src/features/map/presentation/widgets/member_marker.dart';
+import 'package:hajjmate/src/features/place_search/presentation/widgets/place_search_bar.dart';
 import 'package:hajjmate/src/features/map/presentation/widgets/own_position_dot.dart';
 import 'package:hajjmate/src/features/map/presentation/widgets/member_sheet.dart';
 import 'package:hajjmate/src/features/tracking/domain/entities/location_update.dart';
@@ -18,6 +19,8 @@ class GroupMap extends StatefulWidget {
   final List<Zone> zones;
   final Coordinates? ownPosition;
   final bool isLoading;
+  // Shown under the search box, at the top of the map.
+  final Widget? header;
 
   const GroupMap({
     super.key,
@@ -25,6 +28,7 @@ class GroupMap extends StatefulWidget {
     this.zones = const [],
     this.ownPosition,
     this.isLoading = false,
+    this.header,
   });
 
   @override
@@ -87,18 +91,52 @@ class _GroupMapState extends State<GroupMap> {
     _controller.fitCamera(_fitOf(points));
   }
 
+  Coordinates _mapCentre() {
+    final centre = _mapReady ? _controller.camera.center : _fallbackCenter;
+    return Coordinates(latitude: centre.latitude, longitude: centre.longitude);
+  }
+
+  void _moveTo(Coordinates place) {
+    if (!_mapReady) return;
+    _controller.move(LatLng(place.latitude, place.longitude), _maxFitZoom);
+  }
+
   LatLng _pointOf(LocationUpdate member) =>
       LatLng(member.position.latitude, member.position.longitude);
 
   @override
   Widget build(BuildContext context) {
     // Building the map only now makes it open at the right place.
-    if (widget.isLoading) {
-      return const Center(child: CircularProgressIndicator());
-    }
     final now = DateTime.now();
     final points = _points();
 
+    return Stack(
+      children: [
+        if (widget.isLoading)
+          const Center(child: CircularProgressIndicator())
+        else
+          _buildMap(now, points),
+        SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!widget.isLoading)
+                    PlaceSearchBar(onSelected: _moveTo, mapCentre: _mapCentre),
+                  if (widget.header != null) widget.header!,
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMap(DateTime now, List<LatLng> points) {
     return FlutterMap(
       mapController: _controller,
       options: MapOptions(

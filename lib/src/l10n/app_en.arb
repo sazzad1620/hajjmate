@@ -283,6 +283,8 @@
   "locationToSos": "Allow location to send SOS.",
   "locationAllTheTime": "Allow location all the time to get zone alerts.",
   "locationNotFound": "Could not find your location. Try again.",
+  "searchPlace": "Search a place",
+  "noPlacesFound": "No places found.",
   "tapToPlaceZone": "Tap the map to place the zone.",
   "zoneNameRequired": "Enter a zone name.",
   "zoneRadiusTooSmall": "The radius must be at least {value} m.",

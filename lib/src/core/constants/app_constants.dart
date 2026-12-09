@@ -13,6 +13,9 @@ class AppConstants {
   static const double maxZoneRadiusM = 500;
   static const int maxZonesPerGroup = 10;
 
+  static const int minPlaceQueryLength = 3;
+  static const Duration placeSearchDebounce = Duration(milliseconds: 600);
+
   // With a bad connection the splash screen gives up and shows sign in.
   static const Duration sessionCheckTimeout = Duration(seconds: 10);
 

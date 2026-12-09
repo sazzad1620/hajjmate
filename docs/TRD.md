@@ -40,7 +40,7 @@ Data (models, data sources, repository implementations)  ──depends on──�
 | 4 | **Entities and models are separate** (`Zone` vs `ZoneModel`) | The domain stays free of Firebase; only the model knows how to read and write a Firestore document. |
 | 5 | **Interface names have no `I` prefix** (`ZoneRepository`); implementations name the technology (`FirestoreZoneRepository`) | Dart style guide; the implementation name says where data goes. |
 | 6 | **Routing:** `go_router` | Role-based redirect after login (leader and Hajji go to different home screens). |
-| 7 | **Maps:** `flutter_map` with OpenStreetMap tiles | Free, no API key or billing. Limit: the public OSM tile server is not meant for heavy production traffic, so the tile source may change before a store release. |
+| 7 | **Maps:** `flutter_map` with OpenStreetMap tiles; place search with Nominatim (`features/place_search/`) | Free, no API key or billing. Limit: the public OSM tile server is not meant for heavy production traffic, so the tile source may change before a store release. |
 
 ## 3. Folder structure
 
@@ -386,6 +386,7 @@ Versions are chosen when each package is added (`flutter pub add`) and checked a
 | Routing | `go_router` |
 | Firebase | `firebase_core`, `firebase_auth`, `google_sign_in`, `cloud_firestore`, `firebase_database` |
 | Map | `flutter_map`, `latlong2` |
+| Place search | `http` (Nominatim geocoding) |
 | Location and geofence | `geolocator`, `native_geofence`, `permission_handler` |
 | Background service | `flutter_foreground_task` |
 | Notifications | `flutter_local_notifications` |

@@ -499,6 +499,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationNotFound => 'Could not find your location. Try again.';
 
   @override
+  String get searchPlace => 'Search a place';
+
+  @override
+  String get noPlacesFound => 'No places found.';
+
+  @override
   String get tapToPlaceZone => 'Tap the map to place the zone.';
 
   @override

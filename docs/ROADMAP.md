@@ -119,6 +119,8 @@
 
 - **Google Sign-In** `auth`: sign in with Google, and ask "Leader or Hajji?" the first time a Google user signs in (there is no sign-up step for Google). Left out of the first pass because email and password already cover story 1.
 
+- **Paid geocoder** `place_search`: if many users make the public Nominatim limit (about 1 request per second) a problem, move to a paid geocoder behind the same `PlaceRepository`.
+
 - **Change the join code** `group`: give the group a new code after removing a member, so the removed Hajji cannot join again with the old code or QR.
 
 ## Added during work
@@ -150,3 +152,7 @@ Tasks that appear while building are added here (with the reason), instead of be
   *Why added:* a wrong or unwanted member could otherwise never be taken out.
   *Done when:* both work with the published rules, and the removed phone stops sharing and returns to the join screen.
 
+- [x] **Place search on the map** `place_search`
+  A search box on the Leader's and Hajji's map and on the zone form map. The user types a place name, picks a result and the map moves there. Places near the visible map are ranked first. Uses Nominatim (OpenStreetMap), which needs no API key.
+  *Why added:* finding a place or placing a zone meant panning the map by hand.
+  *Done when:* typing a place shows up to 5 results (nearest to the map first), tapping one moves the map, and offline or empty results show a clear message.

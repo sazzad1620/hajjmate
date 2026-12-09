@@ -498,6 +498,12 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার অবস্থান পাওয়া যায়নি। আবার চেষ্টা করুন।';
 
   @override
+  String get searchPlace => 'জায়গা খুঁজুন';
+
+  @override
+  String get noPlacesFound => 'কোনো জায়গা পাওয়া যায়নি।';
+
+  @override
   String get tapToPlaceZone => 'জোন বসাতে ম্যাপে চাপ দিন।';
 
   @override

@@ -29,44 +29,32 @@ class ScreenLeaderMap extends StatelessWidget {
     return Scaffold(
       body: BlocBuilder<GroupMapBloc, GroupMapState>(
         builder: (context, state) {
-          return Stack(
-            children: [
-              BlocBuilder<ZoneListBloc, ZoneListState>(
-                builder: (context, zoneState) => GroupMap(
-                  members: state.members,
-                  zones: zoneState.zones,
-                  isLoading:
-                      state.status == MapStatus.loading ||
-                      zoneState.status == ZoneListStatus.loading,
-                ),
-              ),
-              SafeArea(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 10,
-                            ),
-                            child: Text(
-                              _summary(context, state),
-                              style: Theme.of(context).textTheme.bodyLarge,
-                            ),
-                          ),
-                        ),
-                        const NoGroupCard(),
-                      ],
+          return BlocBuilder<ZoneListBloc, ZoneListState>(
+            builder: (context, zoneState) => GroupMap(
+              members: state.members,
+              zones: zoneState.zones,
+              isLoading:
+                  state.status == MapStatus.loading ||
+                  zoneState.status == ZoneListStatus.loading,
+              header: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 10,
+                      ),
+                      child: Text(
+                        _summary(context, state),
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
                     ),
                   ),
-                ),
+                  const NoGroupCard(),
+                ],
               ),
-            ],
+            ),
           );
         },
       ),

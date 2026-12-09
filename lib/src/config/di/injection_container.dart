@@ -74,6 +74,11 @@ import 'package:hajjmate/src/features/tracking/domain/usecases/stop_location_sha
 import 'package:hajjmate/src/features/tracking/domain/usecases/watch_group_locations_use_case.dart';
 import 'package:hajjmate/src/features/tracking/domain/usecases/watch_own_position_use_case.dart';
 import 'package:hajjmate/src/features/tracking/presentation/bloc/location_sharing_bloc.dart';
+import 'package:hajjmate/src/features/place_search/data/repositories/nominatim_place_repository.dart';
+import 'package:hajjmate/src/features/place_search/domain/repositories/place_repository.dart';
+import 'package:hajjmate/src/features/place_search/domain/usecases/search_places_use_case.dart';
+import 'package:hajjmate/src/features/place_search/presentation/bloc/place_search_bloc.dart';
+import 'package:http/http.dart' as http;
 import 'package:hajjmate/src/features/zones/data/repositories/firestore_zone_repository.dart';
 import 'package:hajjmate/src/features/zones/data/services/native_geofence_registry.dart';
 import 'package:hajjmate/src/features/zones/data/services/shared_preferences_geofence_context_store.dart';
@@ -99,6 +104,7 @@ void configureDependencies() {
   _registerTracking();
   _registerMap();
   _registerZones();
+  _registerPlaceSearch();
   _registerAlerts();
   _registerGroup();
   _registerChecklist();
@@ -180,6 +186,17 @@ void _registerMap() {
   getIt
     ..registerFactory<GroupMapBloc>(() => GroupMapBloc(getIt(), getIt()))
     ..registerFactory<OwnPositionBloc>(() => OwnPositionBloc(getIt()));
+}
+
+void _registerPlaceSearch() {
+  getIt
+    ..registerLazySingleton<PlaceRepository>(
+      () => NominatimPlaceRepository(http.Client(), getIt()),
+    )
+    ..registerLazySingleton<SearchPlacesUseCase>(
+      () => SearchPlacesUseCase(getIt()),
+    )
+    ..registerFactory<PlaceSearchBloc>(() => PlaceSearchBloc(getIt()));
 }
 
 void _registerZones() {

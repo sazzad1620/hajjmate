@@ -49,38 +49,26 @@ class ScreenHajjiMap extends StatelessWidget {
     return Scaffold(
       body: BlocBuilder<ZoneListBloc, ZoneListState>(
         builder: (context, state) {
-          return Stack(
-            children: [
-              BlocBuilder<OwnPositionBloc, OwnPositionState>(
-                builder: (context, own) => GroupMap(
-                  zones: state.zones,
-                  ownPosition: own.position,
-                  isLoading: state.status == ZoneListStatus.loading,
-                ),
-              ),
-              SafeArea(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Card(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
-                        child: BlocBuilder<GeofenceSyncBloc, GeofenceSyncState>(
-                          builder: (context, alerts) => Text(
-                            _summary(context, state, alerts),
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                        ),
-                      ),
+          return BlocBuilder<OwnPositionBloc, OwnPositionState>(
+            builder: (context, own) => GroupMap(
+              zones: state.zones,
+              ownPosition: own.position,
+              isLoading: state.status == ZoneListStatus.loading,
+              header: Card(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
+                  child: BlocBuilder<GeofenceSyncBloc, GeofenceSyncState>(
+                    builder: (context, alerts) => Text(
+                      _summary(context, state, alerts),
+                      style: Theme.of(context).textTheme.bodyLarge,
                     ),
                   ),
                 ),
               ),
-            ],
+            ),
           );
         },
       ),

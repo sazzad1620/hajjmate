@@ -1004,6 +1004,18 @@ abstract class AppLocalizations {
   /// **'Could not find your location. Try again.'**
   String get locationNotFound;
 
+  /// No description provided for @searchPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a place'**
+  String get searchPlace;
+
+  /// No description provided for @noPlacesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No places found.'**
+  String get noPlacesFound;
+
   /// No description provided for @tapToPlaceZone.
   ///
   /// In en, this message translates to:

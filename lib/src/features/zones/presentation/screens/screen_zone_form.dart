@@ -6,6 +6,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hajjmate/src/core/constants/app_constants.dart';
 import 'package:hajjmate/src/core/utils/validators.dart';
+import 'package:hajjmate/src/features/place_search/presentation/widgets/place_search_bar.dart';
 import 'package:hajjmate/src/features/zones/domain/entities/zone.dart';
 import 'package:hajjmate/src/features/zones/presentation/bloc/zone_form_bloc.dart';
 import 'package:hajjmate/src/features/zones/presentation/bloc/zone_form_event.dart';
@@ -46,6 +47,16 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
   void _moveToStart(Coordinates? start) {
     if (!_mapReady || start == null) return;
     _mapController.move(LatLng(start.latitude, start.longitude), 16);
+  }
+
+  Coordinates _mapCentre() {
+    final centre = _mapReady ? _mapController.camera.center : _fallbackCenter;
+    return Coordinates(latitude: centre.latitude, longitude: centre.longitude);
+  }
+
+  void _moveTo(Coordinates place) {
+    if (!_mapReady) return;
+    _mapController.move(LatLng(place.latitude, place.longitude), 16);
   }
 
   void _submit() {
@@ -173,22 +184,31 @@ class _ScreenZoneFormState extends State<ScreenZoneForm> {
                           ),
                         ],
                       ),
-                      if (point == null)
-                        Align(
-                          alignment: Alignment.topCenter,
-                          child: Padding(
-                            padding: EdgeInsets.all(16),
-                            child: Card(
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 10,
-                                ),
-                                child: Text(context.l10n.tapMapToPlace),
+                      Align(
+                        alignment: Alignment.topCenter,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              PlaceSearchBar(
+                                onSelected: _moveTo,
+                                mapCentre: _mapCentre,
                               ),
-                            ),
+                              if (point == null)
+                                Card(
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 10,
+                                    ),
+                                    child: Text(context.l10n.tapMapToPlace),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
+                      ),
                     ],
                   ),
                 ),
