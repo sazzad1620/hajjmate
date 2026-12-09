@@ -137,17 +137,17 @@ Tasks that appear while building are added here (with the reason), instead of be
   *Why added:* while testing with two phones it was not clear which account each one was using.
   *Done when:* both tabs show the correct name and role.
 
-- [ ] **Tasks grouped by date** `checklist`
+- [x] **Tasks grouped by date** `checklist`
   Both task lists are grouped by the day a task was created (Today, Yesterday, date), newest first. Editing a task does not move it; it is marked "Edited".
   *Why added:* without a date a Hajji cannot tell new tasks from old ones.
   *Done when:* both screens show the day headers, and an edited task stays in its day with the mark.
 
-- [ ] **Join by QR code** `group`
+- [x] **Join by QR code** `group`
   The leader's group screen shows the join code as a QR; a Hajji can scan it instead of typing.
   *Why added:* typing a six letter code is hard for senior users.
   *Done when:* a Hajji joins by scanning on a real phone, and typing the code still works.
 
-- [ ] **Leave group and remove member** `group`
+- [x] **Leave group and remove member** `group`
   A Hajji can leave; the leader can remove a Hajji. Past alerts are kept.
   *Why added:* a wrong or unwanted member could otherwise never be taken out.
   *Done when:* both work with the published rules, and the removed phone stops sharing and returns to the join screen.
